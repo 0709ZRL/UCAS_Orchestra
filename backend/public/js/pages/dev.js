@@ -34,7 +34,7 @@ async function devLogin() {
   if (window._devBusy) return;
   const account = document.getElementById('loginAccount').value.trim();
   const password = document.getElementById('loginPassword').value;
-  if (!account || !password) { devErr('请填写账号和密码'); return; }
+  if (!account || !password) { devErr('请填写账号（或姓名）和密码'); return; }
   devSubmitting(true);
   try {
     const res = await devApi('/auth/login', { method: 'POST', body: JSON.stringify({ account, password }) });

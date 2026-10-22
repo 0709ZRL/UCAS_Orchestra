@@ -6,6 +6,7 @@ const OPEN_MIN = 7 * 60;          // 420 分钟
 const CLOSE_MIN = 22 * 60 + 30;   // 1350 分钟
 const MIN_PX = 1.5;               // 1 分钟 = 1.5px
 const MAX_PARTICIPANTS = 6;
+const OVERLAP_FOLD_THRESHOLD = 3;   // 同一时段并发预约数 >= 3 时折叠显示
 const DAY_NAMES = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
 
 // 预约块颜色板（暖色为主，饱和度适中，白字可读）
@@ -30,6 +31,7 @@ let _selectedResvId = null;      // 详情面板选中的预约 id
 let _editingId = null;           // 编辑中的预约 id
 let _participants = [];          // 模态框中已添加的参与人 [{personalId,name,isOrchestraMember}]
 let _pendingNonMember = null;    // 待确认的非乐团成员
+let _overlapGroups = {};         // 折叠条目 key -> 预约 id 数组
 
 // 滚动到顶部
 function scrollToTop() {
@@ -45,6 +47,23 @@ function nowServer() {
 function pad2(n) { return String(n).padStart(2, '0'); }
 function fmtDate(d) { return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
 function fmtDateCN(d) { return `${d.getMonth()+1}月${d.getDate()}日`; }
+
+// 当前所在周的周一（本地时区）
+function currentWeekStart() {
+  const today = new Date();
+  const day = (today.getDay() + 6) % 7; // 周一=0
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - day);
+  monday.setHours(0, 0, 0, 0);
+  return monday;
+}
+
+// 本周周日
+function currentWeekEnd() {
+  const sun = new Date(currentWeekStart());
+  sun.setDate(sun.getDate() + 6);
+  return sun;
+}
 
 // 解析参与人数组（兼容数组或 JSON 字符串）
 function parseParticipants(p) {
@@ -97,7 +116,7 @@ async function initRoomsPage() {
 }
 
 // ===== 顶部操作栏 =====
-const ROOM_NOTICE_TEXT = '🎹 琴房钢琴单次使用时间不超过2小时，其他乐器无此要求。为了良好的使用体验，请与其他同学错峰预约！';
+const ROOM_NOTICE_TEXT = '🎹 琴房钢琴单次使用时间不超过2小时，其他乐器无此要求。为了良好的使用体验，请与其他同学错峰预约！<br>表格标记：🎹 是否使用钢琴、👥 是否接受他人合练（✔=是，✘=否）。<br>🤝 同一时段可重叠预约：双方都接受合练，且不同时使用钢琴即可。<br>🔥 同一时段重叠预约 ≥ 3 个时会折叠为一个条目，点击查看/修改/取消。';
 
 function renderToolbar() {
   const el = document.getElementById('page-rooms');
@@ -181,8 +200,8 @@ async function loadAllRooms() {
     const roomSel = document.getElementById('room-select');
     if (!roomSel) return;
 
-    // 按固定校区顺序排序：玉泉路 → 雁栖湖 → 奥运村，再按 roomId
-    const campusOrder = ['玉泉路琴房', '雁栖湖琴房', '奥运村琴房'];
+    // 按固定校区顺序排序（当前仅保留雁栖湖琴房），再按 roomId
+    const campusOrder = ['雁栖湖琴房'];
     _rooms.sort((a, b) => {
       const ia = campusOrder.indexOf(a.campus);
       const ib = campusOrder.indexOf(b.campus);
@@ -249,6 +268,7 @@ async function loadWeek() {
 function renderTimetable() {
   const main = document.getElementById('rooms-main');
   if (!main) return;
+  _overlapGroups = {};
 
   const totalMin = CLOSE_MIN - OPEN_MIN;              // 930 分钟
   const totalH = totalMin * MIN_PX;                    // 1395px
@@ -308,11 +328,11 @@ function renderTimetable() {
     const ds = fmtDate(d);
     const isToday = ds === todayStr;
     const list = byDay[ds] || [];
-    // 计算重叠布局：重叠的预约并排显示（各占部分列宽）
-    const layout = computeDayLayout(list);
+    // 计算布局：重叠预约并排；并发数 >= 阈值时折叠为一个条目
+    const layout = computeDayLayout(list, ds);
     html += '<td class="day-cell' + (isToday ? ' is-today' : '') + '" style="height:' + totalH + 'px">';
-    list.forEach(r => {
-      html += renderBlock(r, ds, layout[r.id] || { leftPct: 0, widthPct: 100 });
+    layout.forEach(item => {
+      html += item.type === 'group' ? renderOverlapGroup(item) : renderBlock(item.r, ds, item.pos);
     });
     html += '</td>';
   });
@@ -331,44 +351,65 @@ function renderTimetable() {
   }
 }
 
-// 计算单日预约的重叠布局
-// 返回 { [resvId]: { leftPct, widthPct } }
-// 算法：按开始时间排序，用贪心分配"列"（lane），重叠的预约分到不同列并排显示，
-// 每个预约占 1/列数 的宽度（保证同一时刻任意列不重叠）
-function computeDayLayout(list) {
-  if (!list || !list.length) return {};
-  const toMin = (t) => timeToMin(t);
+// 计算单日预约的布局
+// 返回渲染项数组：[{ type:'block', r, pos }, { type:'group', key, items, startMin, endMin }]
+// 算法：
+//   1) 按开始时间排序，划分连通重叠簇；
+//   2) 簇内用扫描线找出「并发数 >= OVERLAP_FOLD_THRESHOLD」的时间段；
+//      这些时间段内不再并排，而是把相关预约折叠成一个条目；
+//   3) 剩余预约用贪心分车道（lane）并排显示。
+function computeDayLayout(list, dateStr) {
+  const result = [];
+  if (!list || !list.length) return result;
 
   // 按开始时间排序（同时开始则持续时间长的优先）
   const sorted = [...list].sort((a, b) => {
-    const d = toMin(a.startTime) - toMin(b.startTime);
+    const d = timeToMin(a.startTime) - timeToMin(b.startTime);
     if (d !== 0) return d;
-    return toMin(b.endTime) - toMin(a.endTime);
+    return timeToMin(b.endTime) - timeToMin(a.endTime);
   });
 
-  // 划分连通重叠簇（扫描线：新区间开始时间 >= 当前簇最晚结束则开新簇）
-  const byCluster = new Map();
+  // 1) 连通重叠簇
+  const clusters = [];
   let curEnd = -1;
   let curCluster = null;
   sorted.forEach(r => {
-    const st = toMin(r.startTime);
-    const et = toMin(r.endTime);
+    const st = timeToMin(r.startTime);
+    const et = timeToMin(r.endTime);
     if (!curCluster || st >= curEnd) {
       curCluster = [];
-      byCluster.set(byCluster.size, curCluster);
+      clusters.push(curCluster);
+      curEnd = et;
+    } else {
+      curEnd = Math.max(curEnd, et);
     }
     curCluster.push(r);
-    curEnd = Math.max(curEnd, et);
   });
 
-  const layout = {};
-  byCluster.forEach(resvs => {
-    // 贪心分配列：每列记录最后结束时间
+  clusters.forEach((group, gi) => {
+    // 2) 找出需要折叠的高并发时间段
+    const segs = findHighConcurrencySegments(group, OVERLAP_FOLD_THRESHOLD);
+    const foldedIds = new Set();
+    segs.forEach((seg, si) => {
+      // 与该时间段相交的预约全部归入折叠条目
+      const items = group.filter(r =>
+        timeToMin(r.startTime) < seg.end && timeToMin(r.endTime) > seg.start
+      );
+      if (!items.length) return;
+      items.forEach(r => foldedIds.add(r.id));
+      const key = 'g_' + dateStr + '_' + gi + '_' + si;
+      _overlapGroups[key] = items.map(r => r.id);
+      result.push({ type: 'group', key, items, startMin: seg.start, endMin: seg.end });
+    });
+
+    // 3) 剩余预约按车道并排
+    const rest = group.filter(r => !foldedIds.has(r.id));
+    if (!rest.length) return;
     const laneEnds = [];
     const laneOf = {};
-    resvs.forEach(r => {
-      const st = toMin(r.startTime);
-      const et = toMin(r.endTime);
+    rest.forEach(r => {
+      const st = timeToMin(r.startTime);
+      const et = timeToMin(r.endTime);
       let lane = laneEnds.findIndex(e => e <= st);
       if (lane === -1) {
         laneEnds.push(et);
@@ -379,18 +420,139 @@ function computeDayLayout(list) {
       laneOf[r.id] = lane;
     });
     const numCols = Math.max(laneEnds.length, 1);
-
-    // 每个预约只占其所在列的宽度
-    resvs.forEach(r => {
-      const l = laneOf[r.id];
-      layout[r.id] = {
-        leftPct: (l / numCols) * 100,
-        widthPct: (1 / numCols) * 100
-      };
+    rest.forEach(r => {
+      result.push({
+        type: 'block',
+        r,
+        pos: {
+          leftPct: (laneOf[r.id] / numCols) * 100,
+          widthPct: (1 / numCols) * 100
+        }
+      });
     });
   });
 
-  return layout;
+  return result;
+}
+
+// 扫描线：返回并发数 >= threshold 的最大时间段列表 [{start,end}]（分钟）
+function findHighConcurrencySegments(list, threshold) {
+  const events = [];
+  list.forEach(r => {
+    const st = timeToMin(r.startTime);
+    const et = timeToMin(r.endTime);
+    if (et > st) {
+      events.push({ t: st, d: 1 });
+      events.push({ t: et, d: -1 });
+    }
+  });
+  // 同一时刻先处理结束（-1），避免首尾相接被算作重叠
+  events.sort((a, b) => a.t - b.t || a.d - b.d);
+
+  const segs = [];
+  let count = 0;
+  let segStart = -1;
+  events.forEach(e => {
+    const prev = count;
+    count += e.d;
+    if (prev < threshold && count >= threshold) {
+      segStart = e.t;
+    } else if (prev >= threshold && count < threshold) {
+      if (segStart >= 0 && e.t > segStart) segs.push({ start: segStart, end: e.t });
+      segStart = -1;
+    }
+  });
+  return segs;
+}
+
+// 折叠条目：🔥 N 个重叠预约
+function renderOverlapGroup(item) {
+  const top = (item.startMin - OPEN_MIN) * MIN_PX;
+  const height = Math.max((item.endMin - item.startMin) * MIN_PX, 28);
+  const timeStr = minToTime(item.startMin) + ' - ' + minToTime(item.endMin);
+  const count = item.items.length;
+  const names = item.items.map(r => r.bookerName || r.bookerId).join('、');
+  const style = 'top:' + top + 'px;height:' + height + 'px;'
+    + 'left:calc(0% + 2px);width:calc(100% - 4px);'
+    + 'background:linear-gradient(135deg,#fa541c,#d4380d);color:#fff;';
+  const title = timeStr + ' · ' + count + ' 个重叠预约：' + names;
+
+  return '<div class="resv-block overlap-group" data-group="' + item.key + '"'
+    + ' style="' + style + '"'
+    + ' onclick="openOverlapGroup(\'' + item.key + '\')"'
+    + ' title="' + escHtml(title) + '">'
+    + '<div class="rb-time">🔥 ' + count + ' 个重叠预约</div>'
+    + '<div class="rb-name">' + timeStr + ' · 点击查看</div>'
+    + '</div>';
+}
+
+function minToTime(m) {
+  return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+}
+
+// 打开折叠条目的弹窗列表：逐条查看 / 修改 / 取消
+function openOverlapGroup(key) {
+  const ids = _overlapGroups[key] || [];
+  const items = ids.map(id => _reservations.find(r => r.id === id)).filter(Boolean);
+  if (!items.length) { showToast('预约不存在', 'error'); return; }
+
+  const now = nowServer();
+  const canManageAny = _isAdmin || _isRoomManager;
+
+  let html = '<div class="resv-modal-head"><h3>🔥 ' + items.length + ' 个重叠预约</h3>'
+    + '<button class="resv-modal-close" onclick="closeModal()">✕</button></div>'
+    + '<div class="ov-list">';
+
+  items.forEach(r => {
+    const dateStr = String(r.date).slice(0, 10);
+    const startLocal = new Date(dateStr + 'T' + fmtTime(r.startTime));
+    const endLocal = new Date(dateStr + 'T' + fmtTime(r.endTime));
+    const isSelf = r.bookerId === _myId;
+    const canEdit = canManageAny || (isSelf && now < endLocal);
+    const canCancel = canManageAny || (isSelf && now < endLocal);
+    let status = '未开始', statusCls = 'upcoming';
+    if (now >= endLocal) { status = '已结束'; statusCls = 'ended'; }
+    else if (now >= startLocal) { status = '进行中'; statusCls = 'ongoing'; }
+
+    const others = parseParticipants(r.participants)
+      .filter(p => p.personalId !== r.bookerId)
+      .map(p => p.name || p.personalId);
+
+    html += '<div class="ov-item">'
+      + '<div class="ov-item-head">'
+      + '<span class="ov-time">' + fmtTime(r.startTime) + ' - ' + fmtTime(r.endTime) + '</span>'
+      + '<span class="dc-status ' + statusCls + '">' + status + '</span>'
+      + '</div>'
+      + '<div class="ov-meta">👤 ' + escHtml(r.bookerName || r.bookerId) + (isSelf ? '（我）' : '')
+      + (others.length ? '　👥 ' + escHtml(others.join('、')) : '') + '</div>'
+      + '<div class="ov-meta">' + (r.usePiano == 1 ? '🎹 使用钢琴' : '🎹 不使用钢琴')
+      + '　' + (r.acceptCoPractice == 1 ? '👥 接受合练' : '🔒 不接受合练') + '</div>'
+      + '<div class="ov-actions">'
+      + '<button class="ov-btn view" onclick="viewOverlapItem(' + r.id + ')">查看详情</button>';
+
+    if (canEdit) {
+      html += '<button class="ov-btn edit" onclick="openEditModal(' + r.id + ')">修改</button>';
+    }
+    if (canCancel) {
+      html += '<button class="ov-btn cancel" onclick="cancelOverlapItem(' + r.id + ')">取消</button>';
+    }
+    html += '</div></div>';
+  });
+
+  html += '</div>';
+  openModal(html);
+}
+
+// 从折叠列表查看详情：关闭弹窗并在右侧详情面板显示
+function viewOverlapItem(id) {
+  closeModal();
+  selectReservation(id);
+}
+
+// 从折叠列表取消预约
+function cancelOverlapItem(id) {
+  closeModal();
+  cancelReservation(id);
 }
 
 // 生成预约块
@@ -405,6 +567,20 @@ function renderBlock(r, dateStr, pos) {
   const isSelf = r.bookerId === _myId;
   const timeStr = fmtTime(r.startTime) + ' - ' + fmtTime(r.endTime);
 
+  // 是否使用钢琴 / 是否接受合练（紧凑标记，完整文案见详情面板与 title）
+  const usePiano = r.usePiano == 1;
+  const acceptCo = r.acceptCoPractice == 1;
+  const pianoLabel = usePiano ? '🎹✔' : '🎹✘';
+  const coLabel = acceptCo ? '👥✔' : '👥✘';
+  const pianoFull = usePiano ? '使用钢琴' : '不使用钢琴';
+  const coFull = acceptCo ? '接受他人合练' : '不接受他人合练';
+
+  // 其他参与人（不含主预约人）
+  const participants = parseParticipants(r.participants);
+  const otherNames = participants
+    .map(p => (p && typeof p === 'object') ? (p.name || p.personalId) : p)
+    .filter(n => n && n !== r.bookerId && n !== bookerName);
+
   // 重叠时按列宽缩放，列宽内保留 4px 间隔
   const leftPct = pos.leftPct;
   const widthPct = pos.widthPct;
@@ -413,13 +589,29 @@ function renderBlock(r, dateStr, pos) {
     + 'width:calc(' + widthPct + '% - 4px);'
     + 'background:' + color + ';color:' + textColor + ';';
 
-  return '<div class="resv-block' + (isSelf ? ' self' : '') + '" data-id="' + r.id + '"'
+  const title = timeStr + ' · ' + bookerName + ' · ' + pianoFull + ' · ' + coFull
+    + (otherNames.length ? ' · 同练：' + otherNames.join('、') : '');
+
+  // 重叠并排时区块会变窄：宽度 < 50% 时改用紧凑布局（不显示时间，只显示姓名与标记）
+  const isNarrow = widthPct < 50;
+  let inner = '';
+  if (isNarrow) {
+    inner = '<div class="rb-name">' + escHtml(bookerName) + '</div>'
+      + '<div class="rb-flags"><span class="rb-flag' + (usePiano ? ' on' : '') + '" title="' + pianoFull + '">' + pianoLabel + '</span>'
+      + '<span class="rb-flag' + (acceptCo ? ' on' : '') + '" title="' + coFull + '">' + coLabel + '</span></div>';
+  } else {
+    inner = '<div class="rb-time">' + timeStr + '</div>'
+      + '<div class="rb-name">👤 ' + escHtml(bookerName) + '</div>'
+      + (otherNames.length ? '<div class="rb-name rb-others">👥 ' + escHtml(otherNames.join('、')) + '</div>' : '')
+      + '<div class="rb-flags"><span class="rb-flag' + (usePiano ? ' on' : '') + '" title="' + pianoFull + '">' + pianoLabel + '</span>'
+      + '<span class="rb-flag' + (acceptCo ? ' on' : '') + '" title="' + coFull + '">' + coLabel + '</span></div>';
+  }
+
+  return '<div class="resv-block' + (isSelf ? ' self' : '') + (isNarrow ? ' narrow' : '') + '" data-id="' + r.id + '"'
     + ' style="' + style + '"'
     + ' onclick="selectReservation(' + r.id + ')"'
-    + ' title="' + timeStr + ' · ' + escHtml(bookerName) + '">'
-    + '<div class="rb-time">' + timeStr + '</div>'
-    + '<div class="rb-name">👤 ' + escHtml(bookerName) + '</div>'
-    + (r.participants && r.participants.length > 1 ? '<div class="rb-name">+' + (r.participants.length - 1) + '人</div>' : '')
+    + ' title="' + escHtml(title) + '">'
+    + inner
     + '</div>';
 }
 
@@ -450,14 +642,10 @@ function pickTextColor(bg) {
   return lum > 160 ? '#333333' : '#ffffff';
 }
 
-// ===== 周切换 =====
+// ===== 周切换（任意周均可查看，仅预约日期受限）=====
 function changeWeek(dir) {
   if (dir === 0) {
-    const today = new Date();
-    const day = (today.getDay() + 6) % 7;
-    _weekStart = new Date(today);
-    _weekStart.setDate(today.getDate() - day);
-    _weekStart.setHours(0, 0, 0, 0);
+    _weekStart = currentWeekStart();
   } else {
     _weekStart.setDate(_weekStart.getDate() + dir * 7);
   }
@@ -501,6 +689,8 @@ function renderDetailPanel() {
     + '<div class="dc-row"><span class="dc-label">日期</span><span class="dc-value">' + String(r.date).slice(0,10) + '</span></div>'
     + '<div class="dc-row"><span class="dc-label">时间</span><span class="dc-value">' + fmtTime(r.startTime) + ' ~ ' + fmtTime(r.endTime) + '</span></div>'
     + '<div class="dc-row"><span class="dc-label">预约人</span><span class="dc-value">' + escHtml(r.bookerName || r.bookerId) + (isSelf ? '（我）' : '') + '</span></div>'
+    + '<div class="dc-row"><span class="dc-label">用钢琴</span><span class="dc-value">' + (r.usePiano == 1 ? '🎹 是' : '否') + '</span></div>'
+    + '<div class="dc-row"><span class="dc-label">可合练</span><span class="dc-value">' + (r.acceptCoPractice == 1 ? '👥 是（接受他人合练）' : '🔒 否（不接受他人合练）') + '</span></div>'
     + '<div class="dc-row dc-part"><span class="dc-label">参与人</span><span class="dc-value">';
 
   if (!participants.length) {
@@ -566,13 +756,15 @@ function openEditModal(id) {
   const r = _reservations.find(x => x.id === id);
   if (!r) { showToast('预约不存在', 'error'); return; }
   _editingId = id;
-  // 初始化参与人（数组对象 {personalId, name}）
+  // 初始化参与人（数组对象 {personalId, name}；主预约人由表单固定展示，不放进 _participants）
   const plist = parseParticipants(r.participants);
-  _participants = plist.map(pt => ({
-    personalId: pt.personalId || pt,
-    name: pt.name || pt,
-    isOrchestraMember: 1
-  }));
+  _participants = plist
+    .map(pt => ({
+      personalId: pt.personalId || pt,
+      name: pt.name || pt,
+      isOrchestraMember: 1
+    }))
+    .filter(p => p.personalId !== _myId);
   api('/auth/me').then(res => {
     const meName = res.success ? (res.data.name || '') : '';
     buildResvModal(r, meName);
@@ -607,6 +799,14 @@ function buildResvModal(r, meName) {
     endVal = '20:00';
   }
 
+  // 仅可预约本周（周一 ~ 周日），且不早于今天
+  const weekEndStr = fmtDate(currentWeekEnd());
+  const weekRangeText = fmtDateCN(currentWeekStart()) + ' ~ ' + fmtDateCN(currentWeekEnd());
+
+  // 是否使用钢琴（默认否）、是否接受他人合练（默认是）
+  const usePianoChecked = isEdit ? (r.usePiano == 1) : false;
+  const acceptCoChecked = isEdit ? (r.acceptCoPractice == 1) : true;
+
   const me = { personalId: _myId, name: meName, isOrchestraMember: 1 };
 
   let html = '<div class="resv-modal-head"><h3>' + (isEdit ? (allowEditStart ? '修改预约' : '修改结束时间') : '新建预约') + '</h3>'
@@ -615,13 +815,24 @@ function buildResvModal(r, meName) {
     + '<div class="form-group"><label>琴房</label>'
     + '<div style="padding:9px 12px;background:#f5f5f5;border-radius:8px;font-size:14px;color:#333">' + escHtml((_rooms.find(x=>x.roomId===_currentRoomId)||{}).name || _currentRoomId) + '</div></div>'
     + '<div class="form-group"><label>预约日期</label>'
-    + '<input type="date" id="rv-date" value="' + dateVal + '" min="' + todayStr + '"' + (isEdit ? ' disabled' : '') + '></div>'
+    + '<input type="date" id="rv-date" value="' + dateVal + '" min="' + todayStr + '" max="' + weekEndStr + '"' + (isEdit ? ' disabled' : '') + '>'
+    + '<div class="p-hint">📅 仅可预约本周：' + weekRangeText + '</div></div>'
     + '<div class="time-row">'
     + '<div class="form-group"><label>开始时间</label>'
     + '<input type="time" id="rv-start" value="' + startVal + '" min="07:00" max="22:30"' + (!allowEditStart ? ' disabled' : '') + '></div>'
     + '<div class="form-group"><label>结束时间</label>'
     + '<input type="time" id="rv-end" value="' + endVal + '" min="' + (endMin || '07:00') + '" max="22:30"></div>'
     + '</div>'
+    + '<div class="form-group"><label>是否使用琴房钢琴</label>'
+    + '<div class="rv-switch-row">'
+    + '<label class="rv-switch"><input type="radio" name="rv-use-piano" value="0"' + (!usePianoChecked ? ' checked' : '') + '><span>否（默认）</span></label>'
+    + '<label class="rv-switch"><input type="radio" name="rv-use-piano" value="1"' + (usePianoChecked ? ' checked' : '') + '><span>是</span></label>'
+    + '</div></div>'
+    + '<div class="form-group"><label>是否接受他人合练</label>'
+    + '<div class="rv-switch-row">'
+    + '<label class="rv-switch"><input type="radio" name="rv-accept-co" value="1"' + (acceptCoChecked ? ' checked' : '') + '><span>是（默认）</span></label>'
+    + '<label class="rv-switch"><input type="radio" name="rv-accept-co" value="0"' + (!acceptCoChecked ? ' checked' : '') + '><span>否</span></label>'
+    + '</div></div>'
     + '<div class="form-group"><label>参与人（含主预约人，最多 ' + MAX_PARTICIPANTS + ' 人）</label>'
     + '<div class="participant-input-wrap" id="p-input-wrap">'
     + '<span class="p-tag self">' + escHtml(meName || _myId) + '（我）</span>'
@@ -832,6 +1043,11 @@ async function submitReservation() {
 
   // 校验
   if (!date) { showToast('请选择预约日期', 'error'); btn.disabled = false; return; }
+  // 仅可预约本周（且不早于今天）
+  if (!_editingId && (date < fmtDate(new Date()) || date > fmtDate(currentWeekEnd()))) {
+    showToast('只能预约本周的琴房（' + fmtDateCN(currentWeekStart()) + ' ~ ' + fmtDateCN(currentWeekEnd()) + '）', 'error');
+    btn.disabled = false; return;
+  }
   if (!start || !end) { showToast('请选择起止时间', 'error'); btn.disabled = false; return; }
   if (start < '07:00' || end > '22:30') { showToast('预约时间必须在 07:00 ~ 22:30 之间', 'error'); btn.disabled = false; return; }
   if (end <= start) { showToast('结束时间必须晚于开始时间', 'error'); btn.disabled = false; return; }
@@ -839,7 +1055,13 @@ async function submitReservation() {
 
   const participants = _participants.map(p => p.personalId);
 
-  const body = { roomId: _currentRoomId, date, startTime: start, endTime: end, participants };
+  // 是否使用钢琴 / 是否接受他人合练
+  const usePianoEl = document.querySelector('input[name="rv-use-piano"]:checked');
+  const acceptCoEl = document.querySelector('input[name="rv-accept-co"]:checked');
+  const usePiano = usePianoEl ? usePianoEl.value === '1' : false;
+  const acceptCoPractice = acceptCoEl ? acceptCoEl.value === '1' : true;
+
+  const body = { roomId: _currentRoomId, date, startTime: start, endTime: end, participants, usePiano, acceptCoPractice };
 
   // 预约密码：仅发展成员（job=3）需要；乐团正式成员（普通成员/声部长/琴房负责人）与管理员不弹密码框
   if (!_editingId && _isDevMember) {

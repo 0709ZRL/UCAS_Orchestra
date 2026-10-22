@@ -168,7 +168,7 @@ async function doLogin() {
   const account = document.getElementById('loginAccount').value.trim();
   const password = document.getElementById('loginPassword').value;
   if (!account || !password) {
-    document.getElementById('authErr').textContent = '请填写账号和密码';
+    document.getElementById('authErr').textContent = '请填写账号（或姓名）和密码';
     window._submitting = false;
     return;
   }

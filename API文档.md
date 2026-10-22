@@ -217,11 +217,17 @@ Cookie: token=eyJhbGciOiJIUzI1NiIs...
 - 密码少于 6 位返回 `400`；账号/姓名重复返回 `409`
 - 成功：`201 { success:true, personalId, name, token }`
 
-**POST /api/auth/login** — 登录
+**POST /api/auth/login** — 登录（支持账号或姓名）
 ```json
-{ "account":"test","password":"123456" }
+{ "account":"test", "password":"123456" }
 ```
-成功：`{ success:true, name, token }`（token 同时写入 Cookie 与响应体，小程序等外部程序可直接取 `token` 字段）
+- `account` 字段可填**登录账号**或**姓名（用户名）**；也可改用 `username` 字段，效果相同
+- 后端匹配顺序：先按 `account` 精确匹配（优先），找不到再按 `name` 匹配
+- 若存在多个同名用户且密码无法唯一区分，返回 `409 { message:"存在多个同名用户，请使用账号登录" }`
+- 成功：`{ success:true, personalId, account, name, matchedBy, token }`
+  - `matchedBy`：`"account"` 或 `"name"`，表示本次是按账号还是按姓名匹配
+  - token 同时写入 Cookie 与响应体，小程序等外部程序可直接取 `token` 字段
+- 失败：`400` 缺字段、`401 { message:"账号/用户名或密码错误" }`
 
 **GET /api/auth/me** — 当前登录用户的**完整个人信息**（不含密码）
 ```json
@@ -486,14 +492,28 @@ Cookie: token=eyJhbGciOiJIUzI1NiIs...
 
 **GET /api/reservations** — 某琴房某日期范围预约
 参数：`roomId`(必填) `dateFrom` `dateTo`
-返回 `[{id,roomId,bookerId,date,startTime,endTime,participants:[{personalId,name}],bookerName,createdAt}]`
+返回 `[{id,roomId,bookerId,date,startTime,endTime,participants:[{personalId,name}],usePiano,acceptCoPractice,bookerName,createdAt}]`
 
 **POST /api/reservations** — 创建（需登录）
 ```json
-{ "roomId":"玉泉路琴房","date":"2026-08-05","startTime":"10:00","endTime":"11:00",
-  "participants":["PMRxxx"], "roomPassword":"8912" }
+{ "roomId":"雁栖湖琴房","date":"2026-08-05","startTime":"10:00","endTime":"11:00",
+  "participants":["PMRxxx"], "usePiano":false, "acceptCoPractice":true, "roomPassword":"8912" }
 ```
-规则：07:00–22:30、结束>开始、不跨天、≤6 人；主预约人自动加入 participants；冲突返回 409；管理员/琴房负责人可无视冲突（覆盖）。
+规则：07:00–22:30、结束>开始、不跨天、≤6 人；主预约人自动加入 participants。
+
+**重叠预约规则（2026-10-21）**：同一琴房、同一日期时间重叠时，设新预约（或修改后的预约）为 A、已存在的重叠预约为 B，仅当以下两种情形允许共存：
+1. A 不使用钢琴，且 **A 与 B 都接受他人合练**；
+2. A 使用钢琴，但 B 不使用钢琴，且 **A 与 B 都接受他人合练**。
+
+否则返回 `409 { success:false, message:"无法预约：<具体原因>" }`（修改时文案为 `无法修改：...`），原因包括：
+- `您选择了「不接受他人合练」，但该时间段已有预约（姓名 时间）`
+- `该时间段与 姓名（时间） 的预约重叠，对方选择了「不接受他人合练」`
+- `该时间段与 姓名（时间） 的预约重叠，对方正在使用钢琴，钢琴不能同时使用`
+
+> 存在多个重叠预约时，需与**每一个**都满足上述条件；管理员/琴房负责人同样遵守该规则。
+- **只能预约本周（服务器本地时区的周一至周日）且不早于今天的日期**，其他日期返回 `400 { message:"只能预约本周的琴房（YYYY-MM-DD ~ YYYY-MM-DD），且不能预约已过去的日期" }`
+- `usePiano`：是否使用琴房钢琴，默认 `false`
+- `acceptCoPractice`：是否接受他人合练，默认 `true`
 
 > **发展成员（`job=3`）必须额外传 `roomPassword`**（琴房负责人设置的四位数字）：
 > - 未传 → `400 { success:false, message:"请输入预约密码", needPassword:true }`

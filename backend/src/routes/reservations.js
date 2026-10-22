@@ -109,6 +109,29 @@ function isValidDate(d) {
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === day;
 }
 
+// 本地时区格式化为 YYYY-MM-DD
+function fmtLocalDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+// 当前所在周（周一 ~ 周日，本地时区）
+function getCurrentWeekRange(now = new Date()) {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const day = (today.getDay() + 6) % 7; // 周一=0，周日=6
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - day);
+  const sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  return { start: fmtLocalDate(monday), end: fmtLocalDate(sunday) };
+}
+
+// 只能预约本周（且不早于今天）
+function isDateBookable(date) {
+  const { start, end } = getCurrentWeekRange();
+  const today = fmtLocalDate(new Date());
+  return date >= start && date <= end && date >= today;
+}
+
 // 将 DATE 列（可能是 Date 对象或字符串）转为 YYYY-MM-DD（本地时区安全）
 function toDateStr(d) {
   if (!d) return '';
@@ -125,6 +148,51 @@ function parseParticipants(p) {
   return [];
 }
 
+// ===== 重叠预约兼容性规则 =====
+// 设本次要创建/修改的预约为 A，已存在且时间重叠的预约为 B：
+// 允许重叠（必须同时满足）：
+//   1) A 与 B 都接受他人合练；
+//   2) A 不使用钢琴，或 B 不使用钢琴（即同一时段不能两人同时用钢琴）。
+// 其他情况一律拒绝，并返回具体原因。
+function describeOverlapConflict(A, B) {
+  const bName = B.bookerName || B.bookerId;
+  const bTime = `${B.startTime}-${B.endTime}`;
+  if (!A.acceptCoPractice) {
+    return `您选择了「不接受他人合练」，但该时间段已有预约（${bName} ${bTime}）`;
+  }
+  if (B.acceptCoPractice != 1) {
+    return `该时间段与 ${bName}（${bTime}）的预约重叠，对方选择了「不接受他人合练」`;
+  }
+  if (A.usePiano && B.usePiano == 1) {
+    return `该时间段与 ${bName}（${bTime}）的预约重叠，对方正在使用钢琴，钢琴不能同时使用`;
+  }
+  return null; // 可共存
+}
+
+function checkOverlapCompatibility(A, overlaps) {
+  for (const b of overlaps) {
+    const reason = describeOverlapConflict(A, b);
+    if (reason) return reason;
+  }
+  return null;
+}
+
+// 查找同琴房、同日期、时间重叠的预约（需在事务内调用）
+async function findOverlaps(conn, { roomId, date, startTime, endTime, excludeId }) {
+  let sql = `SELECT r.id, r.bookerId, r.usePiano, r.acceptCoPractice,
+                    TIME_FORMAT(r.startTime, '%H:%i') AS startTime,
+                    TIME_FORMAT(r.endTime, '%H:%i') AS endTime,
+                    p.name AS bookerName
+             FROM reservations r
+             LEFT JOIN persons p ON p.personalId = r.bookerId
+             WHERE r.roomId = ? AND r.date = ? AND r.startTime < ? AND r.endTime > ?`;
+  const params = [roomId, date, endTime, startTime];
+  if (excludeId != null) { sql += ' AND r.id != ?'; params.push(excludeId); }
+  sql += ' FOR UPDATE';
+  const [rows] = await conn.query(sql, params);
+  return rows;
+}
+
 // GET /api/reservations?roomId=&dateFrom=&dateTo=
 // 返回指定琴房、日期范围内的预约（含参与人姓名）
 router.get('/', async (req, res, next) => {
@@ -139,7 +207,7 @@ router.get('/', async (req, res, next) => {
     const [rows] = await pool.query(
       `SELECT r.id, r.roomId, r.bookerId, DATE_FORMAT(r.date, '%Y-%m-%d') AS date,
               TIME_FORMAT(r.startTime, '%H:%i') AS startTime, TIME_FORMAT(r.endTime, '%H:%i') AS endTime,
-              r.participants, r.createdAt, p.name AS bookerName
+              r.participants, r.usePiano, r.acceptCoPractice, r.createdAt, p.name AS bookerName
        FROM reservations r
        LEFT JOIN persons p ON r.bookerId = p.personalId
        ${where}
@@ -170,10 +238,13 @@ router.post('/', async (req, res, next) => {
     const user = getUser(req);
     if (!user) return res.status(401).json({ success: false, message: '请先登录' });
 
-    const { roomId, date, startTime, endTime, participants, roomPassword } = req.body;
+    const { roomId, date, startTime, endTime, participants, roomPassword, usePiano, acceptCoPractice } = req.body;
     if (!roomId || !date || !startTime || !endTime) {
       return res.status(400).json({ success: false, message: '参数不完整：roomId、date、startTime、endTime 必填' });
     }
+    // 是否使用钢琴（默认否）、是否接受合练（默认是）
+    const usePianoVal = usePiano ? 1 : 0;
+    const acceptCoPracticeVal = acceptCoPractice === undefined || acceptCoPractice === null ? 1 : (acceptCoPractice ? 1 : 0);
 
     const priv = await getUserPrivileges(user.personalId);
 
@@ -193,6 +264,15 @@ router.post('/', async (req, res, next) => {
 
     // 1. 日期校验
     if (!isValidDate(date)) return res.status(400).json({ success: false, message: '日期格式不正确' });
+
+    // 1.1 只能预约本周（周一至周日），且不能预约已过去的日期
+    if (!isDateBookable(date)) {
+      const { start, end } = getCurrentWeekRange();
+      return res.status(400).json({
+        success: false,
+        message: `只能预约本周的琴房（${start} ~ ${end}），且不能预约已过去的日期`
+      });
+    }
 
     // 2. 时间校验（07:00-22:30，结束>开始，不跨天）
     const st = normalizeTime(startTime);
@@ -225,30 +305,24 @@ router.post('/', async (req, res, next) => {
       }
     }
 
-    // 5. 管理员/琴房负责人可无视预约时间冲突（覆盖预约）
-    const admin = priv.privileged;
-
+    // 5. 冲突检测（事务 + 行锁）：
+    //    重叠预约仅在「双方都接受合练」且「不同时使用钢琴」时允许共存
     await conn.beginTransaction();
-    if (!admin) {
-      // 普通用户：冲突检测（事务 + 行锁）
-      // 锁定该琴房该日期的记录，防止并发插入
-      const [conflicts] = await conn.query(
-        `SELECT id FROM reservations WHERE roomId = ? AND date = ? AND startTime < ? AND endTime > ?
-         FOR UPDATE`,
-        [roomId, date, et, st]
-      );
-      if (conflicts.length) {
-        await conn.rollback();
-        return res.status(409).json({ success: false, message: '该时间段已被占用，请选择其他时间' });
-      }
+    const overlaps = await findOverlaps(conn, { roomId, date, startTime: st, endTime: et });
+    const conflictReason = checkOverlapCompatibility(
+      { usePiano: usePianoVal, acceptCoPractice: acceptCoPracticeVal }, overlaps
+    );
+    if (conflictReason) {
+      await conn.rollback();
+      return res.status(409).json({ success: false, message: '无法预约：' + conflictReason });
     }
 
     await conn.query(
-      'INSERT INTO reservations (roomId, bookerId, date, startTime, endTime, participants) VALUES (?, ?, ?, ?, ?, ?)',
-      [roomId, user.personalId, date, st, et, JSON.stringify(plist)]
+      'INSERT INTO reservations (roomId, bookerId, date, startTime, endTime, participants, usePiano, acceptCoPractice) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      [roomId, user.personalId, date, st, et, JSON.stringify(plist), usePianoVal, acceptCoPracticeVal]
     );
     await conn.commit();
-    res.status(201).json({ success: true, message: admin ? '预约成功（管理员覆盖预约）' : '预约成功' });
+    res.status(201).json({ success: true, message: '预约成功' });
   } catch (err) {
     try { await conn.rollback(); } catch (e) {}
     next(err);
@@ -263,7 +337,7 @@ router.get('/:id', async (req, res, next) => {
     const [rows] = await pool.query(
       `SELECT r.id, r.roomId, r.bookerId, DATE_FORMAT(r.date, '%Y-%m-%d') AS date,
               TIME_FORMAT(r.startTime, '%H:%i') AS startTime, TIME_FORMAT(r.endTime, '%H:%i') AS endTime,
-              r.participants, r.createdAt, p.name AS bookerName
+              r.participants, r.usePiano, r.acceptCoPractice, r.createdAt, p.name AS bookerName
        FROM reservations r
        LEFT JOIN persons p ON r.bookerId = p.personalId
        WHERE r.id = ?`, [req.params.id]
@@ -313,10 +387,14 @@ router.put('/:id', async (req, res, next) => {
     const endLocal = new Date(`${resvDate}T${resvEnd}`);
     const startLocal = new Date(`${resvDate}T${resvStart}`);
 
-    const { startTime, endTime, participants } = req.body;
+    const { startTime, endTime, participants, usePiano, acceptCoPractice } = req.body;
 
     let newStart = normalizeTime(startTime || resv.startTime);
     let newEnd = normalizeTime(endTime || resv.endTime);
+
+    // 钢琴/合练标记：仅当显式传入时更新（缺省保持原值）
+    const newUsePiano = usePiano === undefined || usePiano === null ? undefined : (usePiano ? 1 : 0);
+    const newAcceptCoPractice = acceptCoPractice === undefined || acceptCoPractice === null ? undefined : (acceptCoPractice ? 1 : 0);
 
     if (!admin) {
       // 普通用户：遵循服务器时间修改规则
@@ -367,24 +445,26 @@ router.put('/:id', async (req, res, next) => {
     }
 
     await conn.beginTransaction();
-    if (!admin) {
-      // 普通用户：冲突检测（排除自身）
-      const [conflicts] = await conn.query(
-        `SELECT id FROM reservations WHERE roomId = ? AND date = ? AND id != ? AND startTime < ? AND endTime > ?
-         FOR UPDATE`,
-        [resv.roomId, resvDate, resv.id, newEnd, newStart]
-      );
-      if (conflicts.length) {
-        await conn.rollback();
-        return res.status(409).json({ success: false, message: '该时间段已被占用，请选择其他时间' });
-      }
+    // 冲突检测：重叠预约仅在「双方都接受合练」且「不同时使用钢琴」时允许共存
+    const finalUsePiano = newUsePiano === undefined ? (resv.usePiano == 1 ? 1 : 0) : newUsePiano;
+    const finalAcceptCoPractice = newAcceptCoPractice === undefined ? (resv.acceptCoPractice == 1 ? 1 : 0) : newAcceptCoPractice;
+    const overlaps = await findOverlaps(conn, {
+      roomId: resv.roomId, date: resvDate,
+      startTime: newStart, endTime: newEnd, excludeId: resv.id
+    });
+    const conflictReason = checkOverlapCompatibility(
+      { usePiano: finalUsePiano, acceptCoPractice: finalAcceptCoPractice }, overlaps
+    );
+    if (conflictReason) {
+      await conn.rollback();
+      return res.status(409).json({ success: false, message: '无法修改：' + conflictReason });
     }
 
     // 无论是否更新参与者，都保证写入合法 JSON
     const finalParticipants = plist || parseParticipants(resv.participants);
     await conn.query(
-      'UPDATE reservations SET startTime = ?, endTime = ?, participants = ? WHERE id = ?',
-      [newStart, newEnd, JSON.stringify(finalParticipants), resv.id]
+      'UPDATE reservations SET startTime = ?, endTime = ?, participants = ?, usePiano = ?, acceptCoPractice = ? WHERE id = ?',
+      [newStart, newEnd, JSON.stringify(finalParticipants), finalUsePiano, finalAcceptCoPractice, resv.id]
     );
     await conn.commit();
     res.json({ success: true, message: '预约已更新' });

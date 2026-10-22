@@ -158,17 +158,49 @@ router.post('/register-dev', async (req, res, next) => {
 });
 
 // POST /api/auth/login
+// 登录标识支持两种：
+//   1) 账号 account（优先级最高）
+//   2) 姓名 name（即“用户名”，允许直接用姓名登录）
+// 请求体兼容 { account } 与 { username } 两种字段名
+async function findLoginCandidates(identifier) {
+  const [byAccount] = await pool.query('SELECT * FROM persons WHERE account = ? LIMIT 1', [identifier]);
+  if (byAccount.length) return { candidates: byAccount, matchedBy: 'account' };
+  const [byName] = await pool.query('SELECT * FROM persons WHERE name = ? LIMIT 5', [identifier]);
+  if (byName.length) return { candidates: byName, matchedBy: 'name' };
+  return { candidates: [], matchedBy: null };
+}
+
 router.post('/login', async (req, res, next) => {
   try {
-    const { account, password } = req.body;
-    if (!account || !password) {
-      return res.status(400).json({ success: false, message: '账号和密码为必填项' });
+    const body = req.body || {};
+    // account 与 username 等价，均可传账号或姓名
+    const identifier = String(body.account != null ? body.account : (body.username != null ? body.username : '')).trim();
+    const password = body.password;
+    if (!identifier || !password) {
+      return res.status(400).json({ success: false, message: '账号（或姓名）和密码为必填项' });
     }
-    const [rows] = await pool.query('SELECT * FROM persons WHERE account = ?', [account]);
-    if (!rows.length) return res.status(401).json({ success: false, message: '账号或密码错误' });
-    const user = rows[0];
-    const ok = await bcrypt.compare(password, user.password);
-    if (!ok) return res.status(401).json({ success: false, message: '账号或密码错误' });
+
+    const { candidates, matchedBy } = await findLoginCandidates(identifier);
+    let user = null;
+
+    if (candidates.length === 1) {
+      const ok = await bcrypt.compare(password, candidates[0].password);
+      if (!ok) return res.status(401).json({ success: false, message: '账号/用户名或密码错误' });
+      user = candidates[0];
+    } else if (candidates.length > 1) {
+      // 历史数据可能存在同名人员：用密码区分；仍无法唯一确定则要求改用账号登录
+      const matched = [];
+      for (const c of candidates) {
+        if (await bcrypt.compare(password, c.password)) matched.push(c);
+      }
+      if (matched.length === 1) {
+        user = matched[0];
+      } else {
+        return res.status(409).json({ success: false, message: '存在多个同名用户，请使用账号登录' });
+      }
+    } else {
+      return res.status(401).json({ success: false, message: '账号/用户名或密码错误' });
+    }
 
     const token = jwt.sign(
       { personalId: user.personalId, account: user.account, name: user.name },
@@ -177,7 +209,15 @@ router.post('/login', async (req, res, next) => {
     res.cookie('token', token, COOKIE_OPTIONS);
     res.cookie('userName', user.name, { ...COOKIE_OPTIONS, httpOnly: false });
     // token 同时放入响应体，便于小程序等外部程序直接保存（无需解析 Set-Cookie）
-    res.json({ success: true, message: '登录成功', name: user.name, token });
+    res.json({
+      success: true,
+      message: '登录成功',
+      personalId: user.personalId,
+      account: user.account,
+      name: user.name,
+      matchedBy,
+      token
+    });
   } catch (err) { next(err); }
 });
 

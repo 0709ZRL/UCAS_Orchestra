@@ -117,6 +117,8 @@ CREATE TABLE IF NOT EXISTS reservations (
   startTime TIME NOT NULL COMMENT '开始时间',
   endTime TIME NOT NULL COMMENT '结束时间',
   participants JSON COMMENT '参与人 personalId 数组（含主预约人）',
+  usePiano TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否使用琴房钢琴：0=否 1=是',
+  acceptCoPractice TINYINT(1) NOT NULL DEFAULT 1 COMMENT '是否接受他人合练：0=否 1=是',
   createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   KEY idx_room_date (roomId, date),
@@ -125,11 +127,9 @@ CREATE TABLE IF NOT EXISTS reservations (
   CONSTRAINT FK_Reservations_Booker FOREIGN KEY (bookerId) REFERENCES persons(personalId) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 琴房初始数据（每个校区对应一间琴房，无 A/B/C 细分）
+-- 琴房初始数据（目前仅保留雁栖湖琴房）
 INSERT IGNORE INTO rooms (roomId, campus, name, description) VALUES
-('玉泉路琴房', '玉泉路琴房', '玉泉路琴房', NULL),
-('雁栖湖琴房', '雁栖湖琴房', '雁栖湖琴房', NULL),
-('奥运村琴房', '奥运村琴房', '奥运村琴房', NULL);
+('雁栖湖琴房', '雁栖湖琴房', '雁栖湖琴房', NULL);
 
 -- 乐谱文件夹（乐谱归类管理）
 CREATE TABLE IF NOT EXISTS score_folders (

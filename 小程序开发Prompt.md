@@ -193,8 +193,13 @@ body: { roomId, date:"2026-09-25", startTime:"19:00", endTime:"20:00",
 规则：
   - 营业时间 07:00–22:30，endTime 必须 > startTime，不可跨天
   - 每笔最多 6 人（含主预约人，后端会自动把你加进 participants）
-  - 时间段冲突 → 409 { message:"该时间段已被占用，请选择其他时间" }
-  - 管理员(isManager=1)/琴房负责人(job=2) 可覆盖冲突
+  - 只能预约本周（周一~周日）且不早于今天；查看任意周不限
+  - 时间段重叠按兼容规则判断（A=本次预约，B=已有重叠预约）：
+      1) A 不用钢琴，且 A、B 都接受合练；
+      2) A 用钢琴但 B 不用钢琴，且 A、B 都接受合练。
+    不兼容 → 409 { message:"无法预约：<具体原因>" }（直接把 message 提示给用户）
+  - 管理员/琴房负责人同样遵守重叠规则
+  - 自定义字段：usePiano(默认false)、acceptCoPractice(默认true) 必须随 body 传
   - 仅发展成员(job=3) 需要 roomPassword（琴房负责人设置的四位数字）：
       · 没传 → 400 { message:"请输入预约密码", needPassword:true }
       · 传错 → 403 { message:"预约密码错误，请联系琴房负责人获得预约密码", needPassword:true }

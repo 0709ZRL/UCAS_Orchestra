@@ -317,7 +317,7 @@ CREATE TABLE `logistics` (
 
 ### 7. `rooms` — 琴房
 
-> 每校区一间琴房（无 A/B/C 细分），`roomId` 直接使用校区名。内置 3 间：玉泉路琴房 / 雁栖湖琴房 / 奥运村琴房。
+> 每校区一间琴房（无 A/B/C 细分），`roomId` 直接使用校区名。当前仅保留 1 间：雁栖湖琴房（玉泉路琴房、奥运村琴房已于 2026-10-19 移除）。
 
 | 字段 | 类型 | 空 | 键 | 默认值 | 说明 |
 |------|------|----|----|--------|------|
@@ -352,6 +352,8 @@ CREATE TABLE `rooms` (
 | `startTime` | `time` | NO | — | — | 开始时间 |
 | `endTime` | `time` | NO | — | — | 结束时间 |
 | `participants` | `json` | YES | — | `NULL` | 参与人 personalId 数组（含主预约人） |
+| `usePiano` | `tinyint(1)` | NO | — | `0` | 是否使用琴房钢琴（0=否，1=是） |
+| `acceptCoPractice` | `tinyint(1)` | NO | — | `1` | 是否接受他人合练（0=否，1=是） |
 | `createdAt` | `datetime` | NO | — | 当前时间 | 创建时间 |
 
 **索引：**
@@ -374,6 +376,8 @@ CREATE TABLE `reservations` (
   `startTime` time NOT NULL COMMENT '开始时间',
   `endTime` time NOT NULL COMMENT '结束时间',
   `participants` json DEFAULT NULL COMMENT '参与人 personalId 数组（含主预约人）',
+  `usePiano` tinyint(1) NOT NULL DEFAULT '0' COMMENT '是否使用琴房钢琴：0=否 1=是',
+  `acceptCoPractice` tinyint(1) NOT NULL DEFAULT '1' COMMENT '是否接受他人合练：0=否 1=是',
   `createdAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_room_date` (`roomId`, `date`),
