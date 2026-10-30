@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乐器资料 - 国科大民族管弦乐团管理平台</title>
+<link rel="stylesheet" href="/css/shared.css">
+<style>
+/* ===== 乐器资料页 ===== */
+.fg-wrap { display: flex; gap: 16px; align-items: flex-start; }
+.fg-side { flex: 0 0 270px; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); padding: 14px; position: sticky; top: 10px; max-height: calc(100vh - 120px); display: flex; flex-direction: column; }
+.fg-side h3 { font-size: 15px; color: #333; margin-bottom: 10px; }
+.fg-search { width: 100%; padding: 8px 10px; border: 1px solid #d9d9d9; border-radius: 8px; font-size: 13px; outline: none; margin-bottom: 10px; }
+.fg-search:focus { border-color: #1890ff; box-shadow: 0 0 0 2px rgba(24,144,255,.15); }
+.fg-list { overflow-y: auto; flex: 1; margin: -4px; padding: 4px; }
+.fg-group-title { font-size: 12px; color: #999; font-weight: 600; margin: 10px 2px 6px; letter-spacing: .5px; }
+.fg-group-title:first-child { margin-top: 0; }
+.fg-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border: none; background: transparent; border-radius: 8px; cursor: pointer; text-align: left; transition: background .15s; margin-bottom: 2px; }
+.fg-item:hover { background: #f0f7ff; }
+.fg-item.active { background: #e6f4ff; box-shadow: inset 0 0 0 1px #91caff; }
+.fg-thumb { width: 34px; height: 44px; border-radius: 5px; object-fit: contain; object-position: top center; background: #fff; border: 1px solid #eee; flex-shrink: 0; }
+.fg-item-name { font-size: 14px; color: #333; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fg-item-count { font-size: 11px; color: #aaa; flex-shrink: 0; }
+.fg-empty { text-align: center; color: #bbb; font-size: 13px; padding: 30px 10px; }
+
+.fg-main { flex: 1; min-width: 0; background: #fff; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); padding: 20px 22px 28px; }
+.fg-head h2 { font-size: 22px; color: #1a1a2e; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fg-badge { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 10px; }
+.fg-badge.collected { background: #f6ffed; color: #389e0d; border: 1px solid #b7eb8f; }
+.fg-badge.derived { background: #fff7e6; color: #d46b08; border: 1px solid #ffd591; }
+.fg-badge.typeset { background: #e6f7ff; color: #1890ff; border: 1px solid #91d5ff; }
+.fg-badge.pending { background: #fff1f0; color: #cf1322; border: 1px solid #ffa39e; }
+.fg-badge.partial { background: #f5f5f5; color: #888; border: 1px solid #e0e0e0; }
+.fg-desc { margin-top: 10px; font-size: 14px; color: #555; line-height: 1.8; background: #fafafa; border-left: 3px solid #91caff; border-radius: 6px; padding: 10px 14px; }
+.fg-notice { margin-top: 12px; font-size: 12px; color: #999; line-height: 1.7; }
+.fg-section-title { margin: 22px 0 12px; font-size: 15px; color: #333; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.fg-section-title small { font-weight: 400; font-size: 12px; color: #999; }
+
+.fg-img-card { margin: 0 0 22px; border: 1px solid #f0f0f0; border-radius: 10px; overflow: hidden; background: #fcfcfc; }
+.fg-img-card figcaption { padding: 10px 14px; font-size: 13px; color: #333; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.fg-img-card figcaption b { font-size: 14px; }
+.fg-img-card figcaption span { color: #999; font-size: 12px; }
+.fg-img-card img { display: block; width: 100%; height: auto; cursor: zoom-in; background: #fff; }
+
+.fg-origs { display: flex; flex-wrap: wrap; gap: 10px; }
+.fg-orig-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid #d9d9d9; border-radius: 8px; background: #fff; color: #333; font-size: 13px; cursor: pointer; transition: all .2s; }
+.fg-orig-btn:hover { border-color: #1890ff; color: #1890ff; background: #f0f7ff; }
+.fg-orig-btn .dim { color: #aaa; font-size: 11px; }
+
+/* 大图查看 */
+.fg-zoom { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 5000; display: none; overflow: auto; }
+.fg-zoom.show { display: block; }
+.fg-zoom img { display: block; margin: 56px auto 30px; max-width: none; height: auto; background: #fff; }
+.fg-zoom-bar { position: fixed; top: 0; left: 0; right: 0; height: 46px; display: flex; align-items: center; gap: 14px; padding: 0 18px; background: rgba(20,20,20,.92); color: #fff; font-size: 13px; }
+.fg-zoom-bar .name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fg-zoom-bar button { padding: 5px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 6px; background: transparent; color: #fff; cursor: pointer; font-size: 13px; }
+.fg-zoom-bar button:hover { background: rgba(255,255,255,.15); }
+
+@media (max-width: 1024px) {
+  .fg-wrap { flex-direction: column; align-items: stretch; }
+  .fg-side { position: static; width: 100%; max-height: none; }
+  .fg-list { max-height: 260px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="header">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <h1>🎵 国科大民族管弦乐团管理平台</h1>
+  <span class="env">Orchestra v1.0</span>
+  <div class="header-right">
+    <div class="user-name" id="headerUser">
+      <img id="avatarThumb" src="" style="width:32px;height:32px;border-radius:50%;object-fit:cover;background:#eee;vertical-align:middle">
+      <div class="dropdown">
+        <div style="padding:12px 16px;border-bottom:1px solid #eee">
+          <div id="dropName" style="font-weight:600;font-size:14px"></div>
+          <div id="dropId" style="font-size:12px;color:#999;margin-top:2px"></div>
+        </div>
+        <a href="/my-registrations">📋 我的报名</a>
+        <a href="/profile">👤 个人信息</a>
+        <a onclick="logout()">🚪 退出登录</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <nav class="sidebar">
+    <a href="/home">🏠 首页</a>
+    <a href="/persons">👤 成员管理</a>
+    <a href="/events">📅 活动管理</a>
+    <a href="/attendance">📋 出勤管理</a>
+    <a href="/checkin">📍 活动打卡</a>
+    <a href="/rooms">🎹 琴房预约</a>
+    <a href="/scores">🎼 乐谱管理</a>
+    <a href="/logistics">📦 后勤管理</a>
+    <a href="/articles">📰 文章管理</a>
+    <a href="/my-registrations">📋 我的报名</a>
+    <a href="/profile">👤 个人信息</a>
+  </nav>
+  <div class="main" id="main-content">
+    <div id="page-fingering" class="page active">
+      <div class="fg-wrap">
+        <aside class="fg-side">
+          <h3>📚 选择乐器</h3>
+          <input id="fg-search" class="fg-search" type="text" placeholder="搜索乐器名称…" oninput="filterInstruments(this.value)">
+          <div class="fg-list" id="fg-list"><div class="fg-empty">加载中…</div></div>
+        </aside>
+        <section class="fg-main" id="fg-main">
+          <div class="fg-empty">正在加载乐器资料…</div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 大图查看 -->
+<div id="fgZoom" class="fg-zoom" onclick="if(event.target===this)closeFgZoom()">
+  <div class="fg-zoom-bar">
+    <span class="name" id="fgZoomName"></span>
+    <span id="fgZoomDim" style="color:#bbb;font-size:12px"></span>
+    <button onclick="closeFgZoom()">关闭 ✕</button>
+  </div>
+  <img id="fgZoomImg" src="" alt="大图">
+</div>
+
+<div id="modal" class="modal-overlay"><div class="modal" id="modalBody"></div></div>
+<div id="toast"></div>
+<script src="/js/shared/constants.js"></script>
+<script src="/js/shared/utils.js"></script>
+<script src="/js/shared/auth.js"></script>
+<script src="/js/pages/fingering.js"></script>
+</body>
+</html>

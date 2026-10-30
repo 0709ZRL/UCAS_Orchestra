@@ -23,6 +23,7 @@ const reservationsRouter = require('./routes/reservations');
 const rehearsalsRouter = require('./routes/rehearsals');
 const instrumentsRouter = require('./routes/instruments');
 const scoreFoldersRouter = require('./routes/scoreFolders');
+const fingeringRouter = require('./routes/fingering');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -48,6 +49,8 @@ app.use('/cropper.min.js', express.static(path.join(__dirname, '../public/croppe
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 // 暴露乐器徽章图片目录（位于项目根，为 backend 的同级）
 app.use('/instruments', express.static(path.join(__dirname, '..', '..', 'instruments')));
+// 乐器资料（指法/音位图）静态图片目录（项目根 fingering/，URL 前缀避免与页面路由冲突）
+app.use('/fingering-assets', express.static(path.join(__dirname, '..', '..', 'fingering')));
 
 // 注入到 HTML <head> 的角色脚本：根据 localStorage 提前给 <html> 加 is-manager / is-conductor 类，
 // 配合 shared.css 的 html:not(.is-manager) 等规则在首次绘制前隐藏无权限导航（彻底防闪现）
@@ -64,11 +67,17 @@ function servePage(file) {
       if (html.includes('<head>')) {
         html = html.replace('<head>', '<head>' + ROLE_HEAD_SCRIPT);
       }
-      // 有侧栏的页面统一注入「排练记录」导航项（当前页高亮）
+      // 有侧栏的页面统一注入「乐器资料」（乐谱管理之后）与「排练记录」（末尾）导航项
       if (html.includes('<nav class="sidebar">') && html.includes('</nav>')) {
-        const active = req.path === '/rehearsals' ? ' class="active"' : '';
-        const item = '<a href="/rehearsals"' + active + '>🎬 排练记录</a>';
-        html = html.replace('</nav>', item + '</nav>');
+        const fgActive = req.path === '/fingering' ? ' class="active"' : '';
+        const rhActive = req.path === '/rehearsals' ? ' class="active"' : '';
+        const scoresLink = '<a href="/scores">🎼 乐谱管理</a>';
+        if (html.includes(scoresLink)) {
+          html = html.replace(scoresLink, scoresLink + '<a href="/fingering"' + fgActive + '>📚 乐器资料</a>');
+        } else {
+          html = html.replace('</nav>', '<a href="/fingering"' + fgActive + '>📚 乐器资料</a></nav>');
+        }
+        html = html.replace('</nav>', '<a href="/rehearsals"' + rhActive + '>🎬 排练记录</a></nav>');
       }
       res.type('html').send(html);
     });
@@ -90,7 +99,8 @@ const pageRoutes = {
   '/articles': 'articles.html',
   '/checkin': 'checkin.html',
   '/rooms': 'rooms.html',
-  '/rehearsals': 'rehearsals.html'
+  '/rehearsals': 'rehearsals.html',
+  '/fingering': 'fingering.html'
 };
 // 活动管理重定向到文章管理
 app.get('/events', (_req, res) => { res.redirect('/articles'); });
@@ -130,6 +140,7 @@ app.use('/api/rooms', roomsRouter);
 app.use('/api/reservations', reservationsRouter);
 app.use('/api/rehearsals', rehearsalsRouter);
 app.use('/api/instruments', instrumentsRouter);
+app.use('/api/fingering', fingeringRouter);
 
 // 健康检查
 app.get('/api/health', (_req, res) => {

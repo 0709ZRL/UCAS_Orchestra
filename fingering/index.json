@@ -1,0 +1,1692 @@
+{
+ "updated": "2026-10-29",
+ "mobileWidth": 1080,
+ "notice": "资料来自公开教材与网络图片，仅供乐团内部学习参考；请勿对外传播或商用。部分乐器资料不完整，具体以图片内说明为准。",
+ "groups": [
+  {
+   "key": "strings",
+   "label": "西洋弦乐"
+  },
+  {
+   "key": "huqin",
+   "label": "胡琴"
+  },
+  {
+   "key": "folkwind",
+   "label": "民族吹管"
+  },
+  {
+   "key": "woodwind",
+   "label": "西洋木管"
+  },
+  {
+   "key": "pluck",
+   "label": "弹拨乐"
+  },
+  {
+   "key": "sax",
+   "label": "萨克斯"
+  },
+  {
+   "key": "brass",
+   "label": "西洋铜管"
+  },
+  {
+   "key": "keyboard",
+   "label": "键盘"
+  }
+ ],
+ "instruments": [
+  {
+   "id": "01",
+   "name": "小提琴",
+   "group": "strings",
+   "groupLabel": "西洋弦乐",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "标准四弦定弦（低到高）G3–D4–A4–E5。基础音位图；原图包含低指、伸指或换把标记，并非全部音都在同一把位。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/01/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/01/01.jpg",
+     "title": "小提琴 · 基础指位",
+     "subtitle": "定弦（低→高）：G3–D4–A4–E5",
+     "width": 1080,
+     "height": 2133,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/01/orig_1.png",
+     "filename": "step_violin_essential_fingering_chart_p1.png",
+     "width": 2376,
+     "height": 1836,
+     "sourcePage": 1
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "StepWise Publications",
+     "url": "https://www.stepwisepublications.com/free-fingering-charts"
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "name": "中提琴",
+   "group": "strings",
+   "groupLabel": "西洋弦乐",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "标准四弦定弦（低到高）C3–G3–D4–A4。基础音位图；原图包含低指、伸指或换把标记，并非全部音都在同一把位。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/02/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/02/01.jpg",
+     "title": "中提琴 · 基础指位",
+     "subtitle": "定弦（低→高）：C3–G3–D4–A4",
+     "width": 1080,
+     "height": 2133,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/02/orig_1.png",
+     "filename": "step_viola_essential_fingering_chart_p1.png",
+     "width": 2376,
+     "height": 1836,
+     "sourcePage": 1
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "StepWise Publications",
+     "url": "https://www.stepwisepublications.com/free-fingering-charts"
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "name": "大提琴",
+   "group": "strings",
+   "groupLabel": "西洋弦乐",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "标准四弦定弦（低到高）C2–G2–D3–A3。基础音位图；原图包含低指、伸指或换把标记，并非全部音都在同一把位。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/03/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/03/01.jpg",
+     "title": "大提琴 · 基础指位",
+     "subtitle": "定弦（低→高）：C2–G2–D3–A3",
+     "width": 1080,
+     "height": 2133,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/03/orig_1.png",
+     "filename": "step_cello_essential_fingering_chart_p1.png",
+     "width": 2376,
+     "height": 1836,
+     "sourcePage": 1
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "StepWise Publications",
+     "url": "https://www.stepwisepublications.com/free-fingering-charts"
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "name": "低音提琴",
+   "group": "strings",
+   "groupLabel": "西洋弦乐",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "标准四弦定弦（低到高）E1–A1–D2–G2。基础音位图；原图包含低指、伸指或换把标记，并非全部音都在同一把位。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/04/01.jpg",
+   "imageCount": 11,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/04/01.jpg",
+     "title": "低音提琴 · 基础指位",
+     "subtitle": "定弦（低→高）：E1–A1–D2–G2",
+     "width": 1080,
+     "height": 2133,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/04/02.jpg",
+     "title": "低音提琴 · 半把位",
+     "subtitle": "四弦低音提琴 · 1–2–4 指序体系",
+     "width": 1080,
+     "height": 1957,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/04/03.jpg",
+     "title": "低音提琴 · 第一把位",
+     "subtitle": "四弦低音提琴 · 1–2–4 指序体系",
+     "width": 1080,
+     "height": 1957,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/04/04.jpg",
+     "title": "低音提琴 · 一、二把之间",
+     "subtitle": "四弦低音提琴 · 1–2–4 指序体系",
+     "width": 1080,
+     "height": 1957,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/04/05.jpg",
+     "title": "低音提琴 · 第二把位",
+     "subtitle": "四弦低音提琴 · 1–2–4 指序体系",
+     "width": 1080,
+     "height": 1984,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/04/06.jpg",
+     "title": "低音提琴 · 第三把位",
+     "subtitle": "四弦低音提琴 · 1–2–4 指序体系",
+     "width": 1080,
+     "height": 1986,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/04/07.jpg",
+     "title": "低音提琴 · 三、四把之间",
+     "subtitle": "四弦低音提琴 · 1–2–4 指序体系",
+     "width": 1080,
+     "height": 1986,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/04/08.jpg",
+     "title": "低音提琴 · 第四把位",
+     "subtitle": "四弦低音提琴 · 1–2–4 指序体系",
+     "width": 1080,
+     "height": 1986,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/04/09.jpg",
+     "title": "低音提琴 · 第五把位",
+     "subtitle": "四弦低音提琴 · 1–2–4 指序体系",
+     "width": 1080,
+     "height": 1986,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/04/10.jpg",
+     "title": "低音提琴 · 五、六把之间",
+     "subtitle": "四弦低音提琴 · 1–2–4 指序体系",
+     "width": 1080,
+     "height": 1986,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/04/11.jpg",
+     "title": "低音提琴 · 第六把位",
+     "subtitle": "四弦低音提琴 · 1–2–4 指序体系",
+     "width": 1080,
+     "height": 1996,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/04/orig_1.png",
+     "filename": "step_bass_essential_fingering_chart_p1.png",
+     "width": 2376,
+     "height": 1836,
+     "sourcePage": 1
+    },
+    {
+     "url": "/fingering-assets/original/04/orig_2.png",
+     "filename": "double_bass_283.png",
+     "width": 459,
+     "height": 706,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/04/orig_3.png",
+     "filename": "double_bass_284.png",
+     "width": 459,
+     "height": 706,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/04/orig_4.png",
+     "filename": "double_bass_285.png",
+     "width": 459,
+     "height": 706,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/04/orig_5.png",
+     "filename": "double_bass_286.png",
+     "width": 449,
+     "height": 703,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/04/orig_6.png",
+     "filename": "double_bass_287.png",
+     "width": 449,
+     "height": 704,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/04/orig_7.png",
+     "filename": "double_bass_288.png",
+     "width": 449,
+     "height": 704,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/04/orig_8.png",
+     "filename": "double_bass_289.png",
+     "width": 449,
+     "height": 704,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/04/orig_9.png",
+     "filename": "double_bass_290.png",
+     "width": 449,
+     "height": 704,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/04/orig_10.png",
+     "filename": "double_bass_291.png",
+     "width": 451,
+     "height": 707,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/04/orig_11.png",
+     "filename": "double_bass_292.png",
+     "width": 451,
+     "height": 712,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "StepWise Publications",
+     "url": "https://www.stepwisepublications.com/free-fingering-charts"
+    },
+    {
+     "publisher": "Gollihur Music",
+     "url": "https://gollihurmusic.com/upright-bass-fingering-charts/"
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "name": "二胡",
+   "group": "huqin",
+   "groupLabel": "胡琴",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "常见二胡 D4–A4 定弦；D、G、C、降B、F 调上、中把位及 A 调参考。简谱八度点以各原图为准。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/05/01.jpg",
+   "imageCount": 8,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/05/01.jpg",
+     "title": "二胡 · D调上把位",
+     "subtitle": "中文原图 · 定弦与八度按原图说明",
+     "width": 1080,
+     "height": 2175,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/05/02.jpg",
+     "title": "二胡 · D调中把位",
+     "subtitle": "中文原图 · 定弦与八度按原图说明",
+     "width": 1080,
+     "height": 1236,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/05/03.jpg",
+     "title": "二胡 · G调上把位",
+     "subtitle": "中文原图 · 定弦与八度按原图说明",
+     "width": 1080,
+     "height": 2652,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/05/04.jpg",
+     "title": "二胡 · G调中把位",
+     "subtitle": "中文原图 · 定弦与八度按原图说明",
+     "width": 1080,
+     "height": 1200,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/05/05.jpg",
+     "title": "二胡 · C调音位",
+     "subtitle": "中文原图 · 定弦与八度按原图说明",
+     "width": 1080,
+     "height": 1200,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/05/06.jpg",
+     "title": "二胡 · 降B调音位",
+     "subtitle": "中文原图 · 定弦与八度按原图说明",
+     "width": 1080,
+     "height": 1227,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/05/07.jpg",
+     "title": "二胡 · F调音位",
+     "subtitle": "中文原图 · 定弦与八度按原图说明",
+     "width": 1080,
+     "height": 1324,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/05/08.jpg",
+     "title": "二胡 · A调指序",
+     "subtitle": "中文原图 · 定弦与八度按原图说明",
+     "width": 1080,
+     "height": 1200,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/05/orig_1.png",
+     "filename": "erhu_12.png",
+     "width": 1080,
+     "height": 512,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/05/orig_2.png",
+     "filename": "erhu_13.png",
+     "width": 1068,
+     "height": 861,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/05/orig_3.png",
+     "filename": "erhu_14.png",
+     "width": 1066,
+     "height": 657,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/05/orig_4.png",
+     "filename": "erhu_16.png",
+     "width": 1080,
+     "height": 822,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/05/orig_5.png",
+     "filename": "erhu_17.png",
+     "width": 1080,
+     "height": 746,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/05/orig_6.png",
+     "filename": "erhu_18.png",
+     "width": 1080,
+     "height": 861,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/05/orig_7.png",
+     "filename": "erhu_19.png",
+     "width": 1080,
+     "height": 967,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/05/orig_8.png",
+     "filename": "erhu_20.png",
+     "width": 687,
+     "height": 233,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "搜狐·二胡各调上、中把位音位图",
+     "url": "https://www.sohu.com/a/362054303_99901111"
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "name": "中胡",
+   "group": "huqin",
+   "groupLabel": "胡琴",
+   "status": "derived_supplement",
+   "statusLabel": "整理补充",
+   "description": "采用 G3–D4 定弦；依据来源的中胡定弦和第一把位说明，将音名整理成图。仅为 G 大调基础音位。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/06/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/06/01.jpg",
+     "title": "中胡 · G调第一把位",
+     "subtitle": "依据定弦整理的补充图 · 非原版教材扫描",
+     "width": 1080,
+     "height": 1483,
+     "kind": "整理补充"
+    }
+   ],
+   "originals": [],
+   "sources": [
+    {
+     "publisher": "Aria’s Violin Studio",
+     "url": "https://www.ariazli.com/jianpu-zhonghu-fingerboard.html"
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "name": "高胡",
+   "group": "huqin",
+   "groupLabel": "胡琴",
+   "status": "derived_supplement",
+   "statusLabel": "整理补充",
+   "description": "采用 G4–D5 定弦；依据高胡定弦，按二胡类基础指序推导。不是检索到的高胡原版教材图。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/07/01.jpg",
+   "imageCount": 2,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/07/01.jpg",
+     "title": "高胡 · G调第一把位",
+     "subtitle": "依据定弦整理的补充图 · 非原版教材扫描",
+     "width": 1080,
+     "height": 1483,
+     "kind": "整理补充"
+    },
+    {
+     "url": "/fingering-assets/mobile/07/02.jpg",
+     "title": "高胡 · A调第一把位",
+     "subtitle": "A4–E5 定弦的另一常见方案",
+     "width": 1080,
+     "height": 1483,
+     "kind": "整理补充"
+    }
+   ],
+   "originals": [],
+   "sources": [
+    {
+     "publisher": "中国民族民间音乐概论·高胡",
+     "url": "https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?_from_=&courseId=83815303&knowledgeId=83815392&rtag="
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "name": "曲笛",
+   "group": "folkwind",
+   "groupLabel": "民族吹管",
+   "status": "typeset_from_source",
+   "statusLabel": "重新制图",
+   "description": "六孔曲笛：筒音作5、筒音作2基础指法。根据来源文字表重新排成中文竖图；保留常用主指法，部分替代指法未展开。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/08/01.jpg",
+   "imageCount": 2,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/08/01.jpg",
+     "title": "曲笛 · 筒音作5",
+     "subtitle": "六孔笛常用主指法 · 从吹孔侧到笛尾读 6 → 1",
+     "width": 1080,
+     "height": 2093,
+     "kind": "文字资料重新制图"
+    },
+    {
+     "url": "/fingering-assets/mobile/08/02.jpg",
+     "title": "曲笛 · 筒音作2",
+     "subtitle": "六孔笛常用主指法 · 从吹孔侧到笛尾读 6 → 1",
+     "width": 1080,
+     "height": 2093,
+     "kind": "文字资料重新制图"
+    }
+   ],
+   "originals": [],
+   "sources": [
+    {
+     "publisher": "快速学乐器 · 常用的七种笛子指法表",
+     "url": "https://www.bilibili.com/opus/212098928325512688"
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "name": "辛笛（名称待确认）",
+   "group": "folkwind",
+   "groupLabel": "民族吹管",
+   "status": "needs_instrument_confirmation",
+   "statusLabel": "名称待确认",
+   "description": "原请求写作“辛笛”，名称未确认。附丁传明文章中的“新十一孔笛”结构参考；这是特定改良型号，不等同于所有称为“新笛”的乐器。未收录可靠、完整的逐音指法表。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/09/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/09/01.jpg",
+     "title": "辛笛 · 名称与孔制待确认",
+     "subtitle": "仅附新十一孔笛结构参考，非完整指法表",
+     "width": 1080,
+     "height": 1336,
+     "kind": "结构参考 · 指法资料未齐"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/09/orig_1.png",
+     "filename": "xindi_structure.png",
+     "width": 608,
+     "height": 400,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "丁传明 / 华音网",
+     "url": "https://www.huain.com/article/dizi/2023/0420/1858.html"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "name": "唢呐",
+   "group": "folkwind",
+   "groupLabel": "民族吹管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "D调唢呐，筒音作5。原图含半孔、特殊标记；按原图解释。不是加键唢呐通用表。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/10/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/10/01.jpg",
+     "title": "唢呐 · D调筒音作5",
+     "subtitle": "横表分段放大；各段重复左侧指孔名称",
+     "width": 1080,
+     "height": 2997,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/10/orig_1.png",
+     "filename": "suona_0.png",
+     "width": 904,
+     "height": 333,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "中文云端教育图片源",
+     "url": "https://cloudedu-img.chn5000.com.cn/988dc20200423224721604.jpg"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "name": "长笛",
+   "group": "woodwind",
+   "groupLabel": "西洋木管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "标准长笛按键图。红点为按键，Alternate fingering 为替代指法。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/11/01.jpg",
+   "imageCount": 3,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/11/01.jpg",
+     "title": "长笛 · 指法分栏 1",
+     "subtitle": "红色圆点为按下的键",
+     "width": 1080,
+     "height": 4104,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/11/02.jpg",
+     "title": "长笛 · 指法分栏 2",
+     "subtitle": "红色圆点为按下的键",
+     "width": 1080,
+     "height": 4111,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/11/03.jpg",
+     "title": "长笛 · 指法分栏 3",
+     "subtitle": "红色圆点为按下的键",
+     "width": 1080,
+     "height": 4031,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/11/orig_1.png",
+     "filename": "flute_p1.png",
+     "width": 1837,
+     "height": 2577,
+     "sourcePage": 1
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Yamaha Musical Instrument Guide",
+     "url": "https://www.yamaha.com/en/musical_instrument_guide/feature/fingering/"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "name": "短笛",
+   "group": "woodwind",
+   "groupLabel": "西洋木管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "雅马哈短笛/长笛共同指法页。短笛从原图 Piccolo 标示音域起；常见最低记谱音为 D4。短笛实际声音高于记谱一八度。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/12/01.jpg",
+   "imageCount": 2,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/12/01.jpg",
+     "title": "短笛 · 指法 1",
+     "subtitle": "黑点按下，空心放开；阴影栏为替代指法",
+     "width": 1080,
+     "height": 3669,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/12/02.jpg",
+     "title": "短笛 · 指法 2",
+     "subtitle": "黑点按下，空心放开；阴影栏为替代指法",
+     "width": 1080,
+     "height": 1783,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/12/orig_1.png",
+     "filename": "piccolo_final_p16.png",
+     "width": 1939,
+     "height": 681,
+     "sourcePage": 16
+    },
+    {
+     "url": "/fingering-assets/original/12/orig_2.png",
+     "filename": "piccolo_final_p17.png",
+     "width": 1939,
+     "height": 681,
+     "sourcePage": 17
+    },
+    {
+     "url": "/fingering-assets/original/12/orig_3.png",
+     "filename": "原厂图例说明.png",
+     "width": 1939,
+     "height": 681,
+     "sourcePage": 18
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Yamaha Piccolo/Flute Owner’s Manual",
+     "url": "https://usa.yamaha.com/files/download/other_assets/3/335903/piccolo_flute_en_om_a0.pdf"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "name": "扬琴",
+   "group": "pluck",
+   "groupLabel": "弹拨乐",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "扬琴 G、降E、E 调音位图。原图未清晰标明所有型号信息，请与乐团扬琴琴码配置比对。分段图只作放大阅读，音位空间关系以完整图为准。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/13/01.jpg",
+   "imageCount": 3,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/13/01.jpg",
+     "title": "扬琴 · G调音位",
+     "subtitle": "保留全图，并将左右区域上下排列",
+     "width": 1080,
+     "height": 2847,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/13/02.jpg",
+     "title": "扬琴 · 降E调音位",
+     "subtitle": "保留全图，并将左右区域上下排列",
+     "width": 1080,
+     "height": 2847,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/13/03.jpg",
+     "title": "扬琴 · E调音位",
+     "subtitle": "保留全图，并将左右区域上下排列",
+     "width": 1080,
+     "height": 2847,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/13/orig_1.png",
+     "filename": "yangqin_imgs_7.png",
+     "width": 1080,
+     "height": 514,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/13/orig_2.png",
+     "filename": "yangqin_imgs_13.png",
+     "width": 1080,
+     "height": 514,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/13/orig_3.png",
+     "filename": "yangqin_c.png",
+     "width": 1080,
+     "height": 514,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "图片水印“扬琴小金”",
+     "url": "https://p0.itc.cn/q_70/images03/20220130/7b890fad07604d2ebc9ca508446967cf.jpeg"
+    },
+    {
+     "publisher": "图片水印“扬琴小金”",
+     "url": "https://p7.itc.cn/q_70/images03/20220130/5b1b2f469e854775aa910b6a7d2ccd98.jpeg"
+    },
+    {
+     "publisher": "图片水印“扬琴小金”",
+     "url": "https://p9.itc.cn/q_70/images03/20231221/00e7c2d5f96e40feab13e53a6afc8ac9.jpeg"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "name": "琵琶",
+   "group": "pluck",
+   "groupLabel": "弹拨乐",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "琵琶 D调常用音位与音名字母对照；原图采用 A–d–e–a 定弦标记。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/14/01.jpg",
+   "imageCount": 2,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/14/01.jpg",
+     "title": "琵琶 · D调常用音位",
+     "subtitle": "中文教材图 · 按原图相、品和定弦阅读",
+     "width": 1080,
+     "height": 3192,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/14/02.jpg",
+     "title": "琵琶 · 全音位对照",
+     "subtitle": "中文教材图 · 按原图相、品和定弦阅读",
+     "width": 1080,
+     "height": 3074,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/14/orig_1.png",
+     "filename": "pipa_p1.png",
+     "width": 1836,
+     "height": 2376,
+     "sourcePage": 1
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Western Kentucky University Chinese Music Club",
+     "url": "https://orgs.wku.edu/cmc/documents/pipa-tuning-d.pdf"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "name": "柳琴",
+   "group": "pluck",
+   "groupLabel": "弹拨乐",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "柳琴 G调常用音位图，原图标为1515弦。取完整中文扫描图，并保留原始截图供核对。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/15/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/15/01.jpg",
+     "title": "柳琴 · G调常用音位",
+     "subtitle": "原图标记：1515弦",
+     "width": 1080,
+     "height": 1696,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/15/orig_1.png",
+     "filename": "liuqin_full.png",
+     "width": 1080,
+     "height": 1439,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "原作者待核实，公开图片源",
+     "url": "https://sns-img-hw.xhscdn.com/01029501kib3w2yxo4p011biar6c91nu73?imageView2/2/w/1080/format/webp"
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "name": "中阮",
+   "group": "pluck",
+   "groupLabel": "弹拨乐",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "标准定弦示例（低→高）G2–D3–G3–D4，音名指板图；不包含固定的手指编号。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/16/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/16/01.jpg",
+     "title": "中阮 · 指板音位",
+     "subtitle": "定弦（低→高）：G2–D3–G3–D4",
+     "width": 1080,
+     "height": 2328,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/16/orig_1.png",
+     "filename": "zhongruan.png",
+     "width": 2022,
+     "height": 404,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "FourStringMate",
+     "url": "https://fourstringmate.com/ruan/tuning-and-fretboard-of-zhongruan/"
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "name": "大阮",
+   "group": "pluck",
+   "groupLabel": "弹拨乐",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "标准定弦示例（低→高）D2–A2–D3–A3，音名指板图；不包含固定的手指编号。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/17/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/17/01.jpg",
+     "title": "大阮 · 指板音位",
+     "subtitle": "定弦（低→高）：D2–A2–D3–A3",
+     "width": 1080,
+     "height": 2328,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/17/orig_1.png",
+     "filename": "daruan.png",
+     "width": 2022,
+     "height": 404,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "FourStringMate",
+     "url": "https://fourstringmate.com/ruan/tuning-and-fretboard-of-daruan/"
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "name": "单簧管",
+   "group": "woodwind",
+   "groupLabel": "西洋木管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "雅马哈单簧管基本指法；按所示键系使用，不能直接作为德国式系统通用表。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/18/01.jpg",
+   "imageCount": 4,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/18/01.jpg",
+     "title": "单簧管 · 第1页第1栏",
+     "subtitle": "红点为按键；绿色标签标明主指法或替代指法",
+     "width": 1080,
+     "height": 2967,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/18/02.jpg",
+     "title": "单簧管 · 第1页第2栏",
+     "subtitle": "红点为按键；绿色标签标明主指法或替代指法",
+     "width": 1080,
+     "height": 2963,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/18/03.jpg",
+     "title": "单簧管 · 第2页第1栏",
+     "subtitle": "红点为按键；绿色标签标明主指法或替代指法",
+     "width": 1080,
+     "height": 2967,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/18/04.jpg",
+     "title": "单簧管 · 第2页第2栏",
+     "subtitle": "红点为按键；绿色标签标明主指法或替代指法",
+     "width": 1080,
+     "height": 2963,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/18/orig_1.png",
+     "filename": "clarinet_p1.png",
+     "width": 1837,
+     "height": 2577,
+     "sourcePage": 1
+    },
+    {
+     "url": "/fingering-assets/original/18/orig_2.png",
+     "filename": "clarinet_p2.png",
+     "width": 1837,
+     "height": 2577,
+     "sourcePage": 2
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Yamaha Musical Instrument Guide",
+     "url": "https://www.yamaha.com/en/musical_instrument_guide/feature/fingering/"
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "name": "双簧管",
+   "group": "woodwind",
+   "groupLabel": "西洋木管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "雅马哈双簧管基本指法，含半孔与替代指法。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/19/01.jpg",
+   "imageCount": 3,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/19/01.jpg",
+     "title": "双簧管 · 完整指法",
+     "subtitle": "红色为按下；蓝色标记提示半孔",
+     "width": 1080,
+     "height": 1941,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/19/02.jpg",
+     "title": "双簧管 · 中低音区放大",
+     "subtitle": "保留每个音的完整按键图",
+     "width": 1080,
+     "height": 2005,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/19/03.jpg",
+     "title": "双簧管 · 高音区放大",
+     "subtitle": "按原图升降号和半孔提示阅读",
+     "width": 1080,
+     "height": 1200,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/19/orig_1.png",
+     "filename": "oboe_141.png",
+     "width": 640,
+     "height": 1000,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Yamaha",
+     "url": "https://www.yamaha.com/en/musical_instrument_guide/oboe/play/play004.html"
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "name": "倍低音单簧管",
+   "group": "woodwind",
+   "groupLabel": "西洋木管",
+   "status": "partial_range",
+   "statusLabel": "部分音域",
+   "description": "倍低音单簧管超高音补充图，Terje Lerstad 1991。不是全音域基础表。CA仅适用于倍中音单簧管；CB为倍低音单簧管；L为金属Leblanc倾向；S为直管Selmer、Buffet、Vito倾向。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/20/01.jpg",
+   "imageCount": 3,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/20/01.jpg",
+     "title": "倍低音单簧管 · 超高音 1",
+     "subtitle": "仅为超高音补充；非低音单簧管通用表",
+     "width": 1080,
+     "height": 1835,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/20/02.jpg",
+     "title": "倍低音单簧管 · 超高音 2",
+     "subtitle": "仅为超高音补充；非低音单簧管通用表",
+     "width": 1080,
+     "height": 1835,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/20/03.jpg",
+     "title": "倍低音单簧管 · 超高音 3",
+     "subtitle": "仅为超高音补充；非低音单簧管通用表",
+     "width": 1080,
+     "height": 1835,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/20/orig_1.png",
+     "filename": "contrabass_p6.png",
+     "width": 1786,
+     "height": 2526,
+     "sourcePage": 6
+    },
+    {
+     "url": "/fingering-assets/original/20/orig_2.png",
+     "filename": "contrabass_p7.png",
+     "width": 1786,
+     "height": 2526,
+     "sourcePage": 7
+    },
+    {
+     "url": "/fingering-assets/original/20/orig_3.png",
+     "filename": "contrabass_p8.png",
+     "width": 1786,
+     "height": 2526,
+     "sourcePage": 8
+    },
+    {
+     "url": "/fingering-assets/original/20/orig_4.png",
+     "filename": "作者说明.png",
+     "width": 1786,
+     "height": 2526,
+     "sourcePage": 5
+    },
+    {
+     "url": "/fingering-assets/original/20/orig_5.png",
+     "filename": "后续讨论_1.png",
+     "width": 1786,
+     "height": 2526,
+     "sourcePage": 9
+    },
+    {
+     "url": "/fingering-assets/original/20/orig_6.png",
+     "filename": "后续讨论_2.png",
+     "width": 1786,
+     "height": 2526,
+     "sourcePage": 10
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Terje Lerstad / Valentin Saxophone archive",
+     "url": "https://valentin-saxophone.com/images/Leblanc-Contrabass-Clarinet-Finguering-Chart/Bass_and_BBb_clar_fingering_chart_Terje_Lerstad.pdf"
+    }
+   ]
+  },
+  {
+   "id": "21",
+   "name": "巴松",
+   "group": "woodwind",
+   "groupLabel": "西洋木管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "雅马哈巴松指法，按图示键系核对；不作为法国式巴松通用表。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/21/01.jpg",
+   "imageCount": 4,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/21/01.jpg",
+     "title": "巴松 · 第1页第1栏",
+     "subtitle": "红点为按键；绿色标签标明主指法或替代指法",
+     "width": 1080,
+     "height": 2967,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/21/02.jpg",
+     "title": "巴松 · 第1页第2栏",
+     "subtitle": "红点为按键；绿色标签标明主指法或替代指法",
+     "width": 1080,
+     "height": 2963,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/21/03.jpg",
+     "title": "巴松 · 第2页第1栏",
+     "subtitle": "红点为按键；绿色标签标明主指法或替代指法",
+     "width": 1080,
+     "height": 2967,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/21/04.jpg",
+     "title": "巴松 · 第2页第2栏",
+     "subtitle": "红点为按键；绿色标签标明主指法或替代指法",
+     "width": 1080,
+     "height": 2963,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/21/orig_1.png",
+     "filename": "bassoon_p1.png",
+     "width": 1837,
+     "height": 2577,
+     "sourcePage": 1
+    },
+    {
+     "url": "/fingering-assets/original/21/orig_2.png",
+     "filename": "bassoon_p2.png",
+     "width": 1837,
+     "height": 2577,
+     "sourcePage": 2
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Yamaha Musical Instrument Guide",
+     "url": "https://www.yamaha.com/en/musical_instrument_guide/feature/fingering/"
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "name": "英国管",
+   "group": "woodwind",
+   "groupLabel": "西洋木管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "F调英国管，与双簧管共享的常见指法。原图最低降B为双簧管用，通常不适用英国管。图按记谱音阅读。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/22/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/22/01.jpg",
+     "title": "英国管 · 共享指法参考",
+     "subtitle": "F调英国管 · 黄色为按下的键",
+     "width": 1080,
+     "height": 1716,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/22/orig_1.png",
+     "filename": "english_horn_636_p1.png",
+     "width": 1836,
+     "height": 2376,
+     "sourcePage": 1
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Mouthpiece Express",
+     "url": "https://mouthpieceexpress.com/blogs/resources/free-oboe-english-horn-fingering-chart"
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "name": "中音萨克斯",
+   "group": "sax",
+   "groupLabel": "萨克斯",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "降E调，实音比记谱低大六度。两种萨克斯使用同一套记谱音基本指法；雅马哈原表含特定机型附加键，需过滤。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/23/01.jpg",
+   "imageCount": 2,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/23/01.jpg",
+     "title": "中音萨克斯 · 指法 1",
+     "subtitle": "降E调，实音比记谱低大六度",
+     "width": 1080,
+     "height": 1844,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/23/02.jpg",
+     "title": "中音萨克斯 · 指法 2",
+     "subtitle": "降E调，实音比记谱低大六度",
+     "width": 1080,
+     "height": 1844,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/23/orig_1.png",
+     "filename": "saxophone_p10.png",
+     "width": 1089,
+     "height": 1550,
+     "sourcePage": 10
+    },
+    {
+     "url": "/fingering-assets/original/23/orig_2.png",
+     "filename": "saxophone_p11.png",
+     "width": 1089,
+     "height": 1550,
+     "sourcePage": 11
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Yamaha Saxophone Owner’s Manual",
+     "url": "https://data.yamaha.com/files/download/other_assets/6/335916/saxophones_en_om_c0.pdf"
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "name": "高音萨克斯",
+   "group": "sax",
+   "groupLabel": "萨克斯",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "降B调，实音比记谱低大二度。两种萨克斯使用同一套记谱音基本指法；雅马哈原表含特定机型附加键，需过滤。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/24/01.jpg",
+   "imageCount": 2,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/24/01.jpg",
+     "title": "高音萨克斯 · 指法 1",
+     "subtitle": "降B调，实音比记谱低大二度",
+     "width": 1080,
+     "height": 1844,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/24/02.jpg",
+     "title": "高音萨克斯 · 指法 2",
+     "subtitle": "降B调，实音比记谱低大二度",
+     "width": 1080,
+     "height": 1844,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/24/orig_1.png",
+     "filename": "saxophone_p10.png",
+     "width": 1089,
+     "height": 1550,
+     "sourcePage": 10
+    },
+    {
+     "url": "/fingering-assets/original/24/orig_2.png",
+     "filename": "saxophone_p11.png",
+     "width": 1089,
+     "height": 1550,
+     "sourcePage": 11
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Yamaha Saxophone Owner’s Manual",
+     "url": "https://data.yamaha.com/files/download/other_assets/6/335916/saxophones_en_om_c0.pdf"
+    }
+   ]
+  },
+  {
+   "id": "25",
+   "name": "小号",
+   "group": "brass",
+   "groupLabel": "西洋铜管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "三活塞小号基础指法图；按记谱音阅读。0为不按，1/2/3为相应活塞。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/25/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/25/01.jpg",
+     "title": "小号 · 三活塞指法",
+     "subtitle": "实心圆表示按下；空心圆表示不按",
+     "width": 1080,
+     "height": 1716,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/25/orig_1.png",
+     "filename": "trumpet_step_p1.png",
+     "width": 1836,
+     "height": 2376,
+     "sourcePage": 1
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "StepWise Publications",
+     "url": "https://www.stepwisepublications.com/free-fingering-charts"
+    }
+   ]
+  },
+  {
+   "id": "26",
+   "name": "圆号",
+   "group": "brass",
+   "groupLabel": "西洋铜管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "圆号 F单管、降B单管、F/降B双管原厂对照。请按所在行读指法，勿混用。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/26/01.jpg",
+   "imageCount": 2,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/26/01.jpg",
+     "title": "圆号 · 管制与完整指法",
+     "subtitle": "F单管 / 降B单管 / F、降B双管",
+     "width": 1080,
+     "height": 1823,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/26/02.jpg",
+     "title": "圆号 · 指法放大",
+     "subtitle": "每段均含 F、降B及双管对应行",
+     "width": 1080,
+     "height": 3410,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/26/orig_1.png",
+     "filename": "horn_p1.png",
+     "width": 1837,
+     "height": 2577,
+     "sourcePage": 1
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Yamaha",
+     "url": "https://www.yamaha.com/en/musical_instrument_guide/common/images/horn/fingering.pdf"
+    }
+   ]
+  },
+  {
+   "id": "27",
+   "name": "长号",
+   "group": "brass",
+   "groupLabel": "西洋铜管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "长号滑管把位图，非活塞指法。原表为常规滑管参考；扳机与不同管制另行核对。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/27/01.jpg",
+   "imageCount": 3,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/27/01.jpg",
+     "title": "长号 · 指法分栏 1",
+     "subtitle": "按原图滑管位置读把位",
+     "width": 1080,
+     "height": 2798,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/27/02.jpg",
+     "title": "长号 · 指法分栏 2",
+     "subtitle": "按原图滑管位置读把位",
+     "width": 1080,
+     "height": 2802,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/27/03.jpg",
+     "title": "长号 · 指法分栏 3",
+     "subtitle": "按原图滑管位置读把位",
+     "width": 1080,
+     "height": 2750,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/27/orig_1.png",
+     "filename": "trombone_p1.png",
+     "width": 1837,
+     "height": 2577,
+     "sourcePage": 1
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Yamaha Musical Instrument Guide",
+     "url": "https://www.yamaha.com/en/musical_instrument_guide/feature/fingering/"
+    }
+   ]
+  },
+  {
+   "id": "28",
+   "name": "上低音号",
+   "group": "brass",
+   "groupLabel": "西洋铜管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "上低音号低音谱号指法表，含第四活塞替代指法；不是降B高音谱号移调记谱表。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/28/01.jpg",
+   "imageCount": 1,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/28/01.jpg",
+     "title": "上低音号 · 指法",
+     "subtitle": "低音谱号版 · 基础活塞与第四活塞替代",
+     "width": 1080,
+     "height": 1716,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/28/orig_1.png",
+     "filename": "euphonium_p1.png",
+     "width": 1836,
+     "height": 2376,
+     "sourcePage": 1
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Brian N. Weidner · Brass Techniques and Pedagogy",
+     "url": "https://pressbooks.palni.org/brasstechniquesandpedagogy/wp-content/uploads/sites/4/2020/08/Euphonium-fingering-chart-Full-Score.pdf"
+    }
+   ]
+  },
+  {
+   "id": "29",
+   "name": "大号",
+   "group": "brass",
+   "groupLabel": "西洋铜管",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "降B调大号四活塞表，以及补偿式降B调大号表；两图适用结构不同，不是C、降E或F调大号通用图。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/29/01.jpg",
+   "imageCount": 2,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/29/01.jpg",
+     "title": "大号 · 四活塞降B调大号",
+     "subtitle": "低音谱号 · 按原图活塞编号阅读",
+     "width": 1080,
+     "height": 1351,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/29/02.jpg",
+     "title": "大号 · 补偿式降B调大号",
+     "subtitle": "低音谱号 · 按原图活塞编号阅读",
+     "width": 1080,
+     "height": 1919,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/29/orig_1.png",
+     "filename": "tuba_141.png",
+     "width": 580,
+     "height": 535,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Yamaha",
+     "url": "https://www.yamaha.com/en/musical_instrument_guide/tuba/play/play002.html"
+    }
+   ]
+  },
+  {
+   "id": "30",
+   "name": "钢琴",
+   "group": "keyboard",
+   "groupLabel": "键盘",
+   "status": "reference_collected",
+   "statusLabel": "已收录",
+   "description": "钢琴左右手手指编号、五指位置及大调单八度指序参考。不是所有乐曲都固定使用这一套指法。",
+   "license": "原图版权归原作者；未核实小程序公开展示授权。",
+   "cover": "/fingering-assets/mobile/30/01.jpg",
+   "imageCount": 2,
+   "images": [
+    {
+     "url": "/fingering-assets/mobile/30/01.jpg",
+     "title": "钢琴 · 左右手编号",
+     "subtitle": "双手均为：拇指1、食指2、中指3、无名指4、小指5",
+     "width": 1080,
+     "height": 2825,
+     "kind": "原图排版"
+    },
+    {
+     "url": "/fingering-assets/mobile/30/02.jpg",
+     "title": "钢琴 · 大调音阶指序",
+     "subtitle": "Right hand＝右手；Left hand＝左手",
+     "width": 1080,
+     "height": 1673,
+     "kind": "原图排版"
+    }
+   ],
+   "originals": [
+    {
+     "url": "/fingering-assets/original/30/orig_1.png",
+     "filename": "piano2_12.png",
+     "width": 892,
+     "height": 514,
+     "sourcePage": null
+    },
+    {
+     "url": "/fingering-assets/original/30/orig_2.png",
+     "filename": "piano2_13.png",
+     "width": 554,
+     "height": 727,
+     "sourcePage": null
+    }
+   ],
+   "sources": [
+    {
+     "publisher": "Piano Notes / chenfh5",
+     "url": "https://chenfh5.github.io/2020/06/07/00_piano.html"
+    }
+   ]
+  }
+ ]
+}

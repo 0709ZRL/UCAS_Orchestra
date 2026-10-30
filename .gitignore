@@ -3,3 +3,6 @@ node_modules/
 uploads/
 *.log
 .DS_Store
+
+# 乐器指法原始压缩包（已解压到 fingering/，避免仓库重复存储）
+乐团指法图片包.zip

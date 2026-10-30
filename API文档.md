@@ -615,6 +615,42 @@ Cookie: token=eyJhbGciOiJIUzI1NiIs...
 
 ---
 
+### 4.16 乐器资料（指法/音位图）`/api/fingering`（公开，无需登录）
+
+> 数据来自项目根目录 `fingering/index.json`，图片位于 `fingering/mobile/<id>/`（1080px 宽手机竖图）与 `fingering/original/<id>/`（完整参考原图）。静态资源前缀为 `/fingering-assets`，例如 `/fingering-assets/mobile/05/01.jpg`。
+
+**GET /api/fingering** — 乐器列表（含分组）
+```json
+{ "success":true,
+  "data":[ { "id":"05","name":"二胡","group":"huqin","groupLabel":"胡琴",
+             "status":"reference_collected","statusLabel":"已收录",
+             "description":"常见二胡 D4–A4 定弦…",
+             "cover":"/fingering-assets/mobile/05/01.jpg",
+             "imageCount":8,"originalCount":8 } ],
+  "groups":[ {"key":"strings","label":"西洋弦乐"}, … ],
+  "notice":"资料来自公开教材…仅供乐团内部学习参考",
+  "updated":"2026-10-29" }
+```
+
+**GET /api/fingering/:id** — 单个乐器详情
+```json
+{ "success":true, "data": {
+  "id":"05","name":"二胡","group":"huqin","groupLabel":"胡琴",
+  "status":"reference_collected","statusLabel":"已收录",
+  "description":"…","license":"原图版权归原作者…",
+  "images":[ { "url":"/fingering-assets/mobile/05/01.jpg",
+               "title":"二胡 · D调上把位","subtitle":"…",
+               "width":1080,"height":2175,"kind":"原图排版" } ],
+  "originals":[ { "url":"/fingering-assets/original/05/orig_1.png",
+                  "filename":"erhu_12.png","width":1080,"height":512 } ],
+  "sources":[ { "publisher":"搜狐","url":"https://…" } ] } }
+```
+- 未找到返回 `404 { success:false, message:"未找到该乐器资料" }`
+- `status` 取值：`reference_collected`（已收录）、`derived_supplement`（整理补充）、`typeset_from_source`（重新制图）、`needs_instrument_confirmation`（名称待确认）、`partial_range`（部分音域）
+- 部分乐器原始资料不完整，请以 `description` 与图片内说明为准
+
+---
+
 ### 4.14 排练记录 `/api/rehearsals`（仅学生指挥 managerJob=6）
 
 > 权限：所有接口仅**学生指挥**（`managerJob=6`）可用；其他角色返回 403，未登录返回 401。支持 Cookie 与 `Authorization: Bearer <token>` 两种认证。
