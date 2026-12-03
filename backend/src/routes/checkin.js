@@ -119,11 +119,9 @@ router.post('/', async (req, res, next) => {
       return res.status(409).json({ success: false, message: '您已打卡该活动，无需重复打卡' });
     }
 
-    // 如果有报名记录（method=0），先删除以便重新插入打卡记录
-    await pool.query(
-      'DELETE FROM attendance WHERE personalId = ? AND eventId = ? AND method = 0',
-      [user.personalId, eventId]
-    );
+    // 注意：method=0（报名）与 method=1（打卡）是两条独立记录，允许共存。
+    // 打卡时**不要**删除报名记录，否则「我的报名」和报名统计会丢失数据。
+    // （唯一键为 personalId + eventId + method，不会冲突）
 
     // 7. 创建打卡记录（method=1 表示"参加"即打卡）
     await pool.query(
